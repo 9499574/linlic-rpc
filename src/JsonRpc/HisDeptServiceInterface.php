@@ -20,4 +20,12 @@ interface HisDeptServiceInterface
      * @return array
      */
     public function getHisInfoData(array $hdIds):array;
+
+
+    /**
+     * 根据sdIds获取hisInfoData
+     * @param array $sdIds
+     * @return array
+     */
+    public function getHisInfoDataSd(array $sdIds):array;
 }
