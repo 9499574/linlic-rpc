@@ -392,4 +392,20 @@ interface FormServiceInterface
      * @return array
      */
     public function getActPlanNames(array $params) :array;
+
+    /**
+     * 开通系统复制机构系统表单数据
+     * @param array $templateIds
+     * @return array
+     */
+    public function orgCopyFormData(array $templateIds):array;
+
+    /**
+     * 开通系统复制机构系统表单初始化
+     * @param array $data
+     * @return bool
+     */
+    public function orgCopyFormInit(array $data):bool;
+
+
 }
