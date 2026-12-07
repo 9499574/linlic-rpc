@@ -407,5 +407,12 @@ interface FormServiceInterface
      */
     public function orgCopyFormInit(array $data):bool;
 
+    /**
+     * 开通系统复制机构系统表单初始化（redis）
+     * @param string $redisKey
+     * @return bool
+     */
+    public function orgCopyFormInitRedis(string $redisKey):bool;
+
 
 }
