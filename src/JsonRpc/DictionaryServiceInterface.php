@@ -463,15 +463,17 @@ interface DictionaryServiceInterface
 
     /**
      * 根据选项ids获取选项数据
+     * @param string $dictKey
      * @param array $optionIds
      * @return array
      */
-    public function getCopyOptionData(array $optionIds):array;
+    public function getCopyOptionData(string $dictKey,array $optionIds):array;
 
     /**
      * 添加选项数据
+     * @param string $dictKey
      * @param array $data
      * @return array
      */
-    public function addCopyOptionData(array $data):array;
+    public function addCopyOptionData(string $dictKey,array $data):array;
 }
