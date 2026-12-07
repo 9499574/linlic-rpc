@@ -459,4 +459,19 @@ interface DictionaryServiceInterface
      * @return array
      */
     public function getDictOptionByMenuIds(string $dictKey, int $orgId, array $menuId): array;
+
+
+    /**
+     * 根据选项ids获取选项数据
+     * @param array $optionIds
+     * @return array
+     */
+    public function getCopyOptionData(array $optionIds):array;
+
+    /**
+     * 添加选项数据
+     * @param array $data
+     * @return array
+     */
+    public function addCopyOptionData(array $data):array;
 }
