@@ -49,4 +49,13 @@ interface FlowServiceInterface extends BaseModuleServiceInterface
      * @return array
      */
     public function getMonitorField(array $params):array;
+
+
+    /**
+     * 获取流程当前审核人姓名
+     * @param int $orgId
+     * @param array $flowIds
+     * @return array ['flow_id'=>"人员名称1，人员名称2"]
+     */
+    public function getCurrentAuditUsers(int $orgId,array $flowIds):array;
 }
