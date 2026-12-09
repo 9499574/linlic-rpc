@@ -190,4 +190,12 @@ interface CycleViewServiceInterface
      * */
     public function getHdsIdsByGenIds(array $gen_id_list):array;
 
+    /**
+     * 通过条件获取带教数据
+     * @param array $select
+     * @param array $where
+     * @return array
+     */
+    public function getTeachingSetsByWhere(array $select,array $where):array;
+
 }
