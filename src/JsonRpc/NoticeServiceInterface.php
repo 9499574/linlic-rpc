@@ -117,4 +117,12 @@ interface NoticeServiceInterface
      * @return bool
      */
     public function contentPushNotice($params):bool;
+
+    /**
+     * 根据基础菜单ID获取规则配置数据
+     * @param string $base_menu_id
+     * @param array $select
+     * @return array
+     */
+    public function getNoticeConfigByBaseMenuId(string $base_menu_id, array $select): array;
 }
