@@ -63,4 +63,12 @@ interface SupervisionFeedbackServiceInterface
      */
     public function getSetConf($params): array;
 
+
+    /**
+     * 教学活动-督导-回调
+     * @param array $params
+     * @return bool
+     */
+    public function teachingActivityCallBack(array $params):bool;
+
 }
