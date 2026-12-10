@@ -125,4 +125,24 @@ interface NoticeServiceInterface
      * @return array
      */
     public function getNoticeConfigByBaseMenuId(string $base_menu_id, array $select): array;
+
+    /**
+     * 根据业务ID删除待发送消息
+     * @param string $org_id 机构Id
+     * @param string $business_id 业务Id
+     * @param string $config_id 消息注册表Id
+     * @return bool
+     */
+    public function deleteWaitSendNoticeByBusiness(string $org_id, string $business_id, string $config_id): bool;
+
+    /**
+     * 根据业务ID获消息列表
+     * @param string $org_id 机构Id
+     * @param string $business_id 业务Id
+     * @param string $config_id 消息注册表Id
+     * @param array $select 字段
+     * @return array
+     */
+    public function getNoticeListByBusiness(string $org_id, string $business_id, string $config_id, array $select): array;
+
 }
