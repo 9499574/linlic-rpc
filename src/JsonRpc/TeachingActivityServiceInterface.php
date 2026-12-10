@@ -442,4 +442,12 @@ interface TeachingActivityServiceInterface
      * @return array
      */
     public function supervisionGetTeachingActivityInfo(string $activityId): array;
+
+    /**
+     * 教学活动-督导-获取指定类型的用户集合
+     * @param string $activityId
+     * @param array $userType
+     * @return array
+     */
+    public function getTeachingActivityUserTypeUserIds(string $activityId,array $userType): array;
 }
