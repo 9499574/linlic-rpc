@@ -50,6 +50,13 @@ interface SupervisionFeedbackServiceInterface
     public function messageConf($params):array;
 
     /**
+     * 教学活动-督导-消息注册配置
+     * @param array $params
+     * @return array
+     */
+    public function teachingActivityMessageConf(array $params):array;
+
+    /**
      * 详情导出数据
      * @param array $businessParams
      * @return array
