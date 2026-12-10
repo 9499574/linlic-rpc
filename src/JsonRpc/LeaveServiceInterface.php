@@ -131,6 +131,12 @@ interface LeaveServiceInterface
      * @return array
      */
     public function getCertModuleUser($params): array;
+    /**
+     * 请假撤回判断
+     * @param $params
+     * @return array
+     */
+    public function WithdrawJudge($params): array;
 
 
 }
