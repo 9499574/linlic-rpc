@@ -435,4 +435,11 @@ interface TeachingActivityServiceInterface
      * @return array
      */
     public function exportFillFormData(array $businessParams): array;
+
+    /**
+     * 教学活动-督导-获取教学活动信息
+     * @param string $activityId
+     * @return array
+     */
+    public function supervisionGetTeachingActivityInfo(string $activityId): array;
 }
