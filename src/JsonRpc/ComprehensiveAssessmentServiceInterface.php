@@ -173,4 +173,11 @@ interface ComprehensiveAssessmentServiceInterface
      * @return array
      */
     public function getAssessRecordsByPairs(array $params): array;
+
+    /**
+     * 获取导出表单数据
+     * @param array $params
+     * @return array
+     */
+    public function getExportFormData(array $params): array;
 }
