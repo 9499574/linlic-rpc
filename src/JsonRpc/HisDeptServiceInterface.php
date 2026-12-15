@@ -28,4 +28,11 @@ interface HisDeptServiceInterface
      * @return array
      */
     public function getHisInfoDataSd(array $sdIds):array;
+
+    /**
+     * 根据sdId获取hisInfo 返回his code和name
+     * @param string $sdId
+     * @return array
+     */
+    public function getHisInfoSd(string $sdId):array;
 }
