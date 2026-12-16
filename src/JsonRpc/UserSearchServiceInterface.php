@@ -26,6 +26,21 @@ interface UserSearchServiceInterface
      * 通过where条件获取用户(列表查询方式)
      * @param array $params
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'orgId' => '', // string
+     *     'systemId' => '', // string
+     *     'ccmtvWhere' => '', // string
+     *     'where' => '', // string
+     *     'ridWhere' => '', // string
+     *     'uidArr' => ['0'], // array<string>
+     * ];
+     * 调用点: field-conf-center/app/Service/Implement/CommonConfServiceImpl.php:568（经 App\Integration\UserSearchRpcClient::whereGet）; field-conf-center/app/Service/Implement/CommonHandleServiceImpl.php:770（经 App\Integration\UserSearchRpcClient::whereGet）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = ['0']; // array<string>
+     * 响应依据: 服务端实现: user-center/app/JsonRpc/UserSearchService.php; user-center/app/Service/Implement/UserFieldServiceImpl.php
      */
     public function whereGet(array $params):array;
 

@@ -35,6 +35,21 @@ interface PaperServiceInterface
     /*
     * 根据试卷的id数组获取到试卷列表
     * $params里面的参数：paper_id_arr，表示试卷的id数组
+    *
+    * 实际请求参数示例（检索自实际 RPC 调用点）:
+    * $params = [
+    *     'paper_id_arr' => [], // array
+    *     'source' => 'user_exam', // string
+    * ];
+    * 调用点: exam_center/app/Service/Implement/ExamCoreServiceImpl.php:205（经 App\Integration\PaperJsonRpcClient::getListByPaperId）; exam_center/app/Service/Implement/ExamCoreServiceImpl.php:207（经 App\Integration\PaperJsonRpcClient::getListByPaperId）; exam_center/app/Service/Implement/ReadPaperServiceImpl.php:112（经 App\Integration\PaperJsonRpcClient::getListByPaperId） 等共12处调用
+    *
+    * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+    * $result = [
+    *     'status' => 0, // int
+    *     'message' => 'paper_id_error', // string
+    *     'data' => [], // array
+    * ];
+    * 响应依据: 服务端实现: paper-center/app/JsonRpc/PaperService.php; paper-center/app/Service/Implement/PaperServiceImpl.php; paper-center/app/Service/Implement/PaperGroupServiceImpl.php
     */
     public function getListByPaperId($params): array;
 
@@ -42,6 +57,18 @@ interface PaperServiceInterface
     /*
     * 根据试卷的id数组获取到下面的题型设计和题目分数汇总的相关信息【PC端阅卷的时候 有使用】
     * $params里面的参数：paper_id_arr，表示试卷的id数组
+    *
+    * 实际请求参数示例（检索自实际 RPC 调用点）:
+    * $params = [
+    *     'paper_id_arr' => 'string', // string
+    * ];
+    * 调用点: exam_center/app/Service/Implement/ExamCoreServiceImpl.php:266（经 App\Integration\PaperJsonRpcClient::getQsTypeByPaperId）
+    *
+    * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+    * $result = [
+    *     '<dynamic_key>' => null, // mixed（动态键）
+    * ];
+    * 响应依据: 服务端实现: paper-center/app/JsonRpc/PaperService.php; paper-center/app/Service/Implement/PaperServiceImpl.php；调用方读取字段: exam_center/app/Service/Implement/ExamCoreServiceImpl.php::getUserExamDetail
     */
     public function getQsTypeByPaperId($params): array;
 
@@ -84,15 +111,81 @@ interface PaperServiceInterface
      * $params['system_id'] 系统编号
      * $params['menu_id'] 菜单编号
      * @return ['code'=>0,'paper_id'=>$paper_id]
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'module_business_id' => 0, // int
+     *     'module_name' => 'string', // string
+     *     'title_name' => 'string', // string
+     *     'qids_data' => 'string', // string
+     *     'org_id' => 'string', // string
+     *     'system_id' => 'string', // string
+     *     'menu_id' => 'string', // string
+     * ];
+     * 调用点: mooc-center/app/Service/Implement/CourseServiceImpl.php:514（经 App\Integration\PaperJsonRpcClient::addModulePaperQuestion）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'code' => 1, // int
+     *     'msg' => 'params_error', // string
+     *     'paper_id' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: paper-center/app/JsonRpc/PaperService.php; paper-center/app/Service/Implement/PaperServiceImpl.php
      * */
     public function addModulePaperQuestion($params):array;
 
     //通过缓存获取getPaperQsList 数据
+    /**
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'paper_id_arr' => [], // array
+     *     'configShow' => 2, // int
+     *     'show_answer' => 2, // int
+     *     'is_option_shuffle' => true, // bool
+     *     'is_question_shuffle' => true, // bool
+     *     'qs_type_arr' => [], // array
+     * ];
+     * 调用点: exam_center/app/Service/Implement/ExamCoreServiceImpl.php:777（经 App\Integration\PaperJsonRpcClient::getPaperQsList）; exam_center/app/Service/Implement/ExamCoreServiceImpl.php:785（经 App\Integration\PaperJsonRpcClient::getPaperQsList）; exam_center/app/Service/Implement/ExamCoreServiceImpl.php:988（经 App\Integration\PaperJsonRpcClient::getPaperQsList） 等共9处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = 'string'; // string
+     * 响应依据: 实现方法返回类型声明（paper-center/app/JsonRpc/PaperService.php; paper-center/app/Service/Implement/PaperServiceImpl.php; paper-center/app/Service/Implement/PaperGroupServiceImpl.php）
+     */
     public function getPaperQsListCache($params):string;
     //通过缓存获取getQsInfoByPaperId数据
+    /**
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'paper_id_arr' => 'string', // string
+     *     'show_qs' => 1, // int
+     *     'configShow' => 2, // int
+     * ];
+     * 调用点: exam_center/app/Service/Implement/ReadPaperServiceImpl.php:152（经 App\Integration\PaperJsonRpcClient::getQsInfoByPaperId）; exam_center/app/Service/Implement/ReadPaperServiceImpl.php:207（经 App\Integration\PaperJsonRpcClient::getQsInfoByPaperId）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = 'string'; // string
+     * 响应依据: 实现方法返回类型声明（paper-center/app/JsonRpc/PaperService.php; paper-center/app/Service/Implement/PaperServiceImpl.php; paper-center/app/Service/Implement/PaperGroupServiceImpl.php）
+     */
     public function getQsInfoByPaperIdCache($params):string;
     /**
      * 获取题目信息（脱离未脱离题库）
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'qids' => [], // array
+     *     'type' => 2, // int
+     *     'configShow' => 1, // int
+     *     'showAnswer' => 2, // int
+     * ];
+     * 调用点: exam_center/app/Service/Implement/ReadPaperServiceImpl.php:182（经 App\Integration\PaperJsonRpcClient::getDealQuestionData）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'code' => 0, // int
+     *     'msg' => 'data_error', // string
+     *     'data' => [], // array
+     * ];
+     * 响应依据: 服务端实现: paper-center/app/JsonRpc/PaperService.php; paper-center/app/Service/Implement/PaperGroupServiceImpl.php
      */
     public function getDealQuestionData($params): array;
 
@@ -116,6 +209,40 @@ interface PaperServiceInterface
      * @param array $params $params['select'] 查询字段 $params['where'] 查询条件 $params
      * $params['paperSelect'] 查询字段 $params['paperWhere']
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'select' => ['paper_id', 'ques_id', 'ques_type', 'ques_score'], // array<string>
+     *     'where' => [
+     *         [
+     *             'org_id', // string
+     *             '=', // string
+     *             null, // mixed
+     *         ], // array<string>（含 mixed 元素）
+     *     ],
+     *     'paperSelect' => ['paper_id', 'paper_name'], // array<string>
+     *     'paperWhere' => [
+     *         [
+     *             'org_id', // string
+     *             '=', // string
+     *             null, // mixed
+     *         ], // array<string>（含 mixed 元素）
+     *     ],
+     *     'paperWhereRaw' => 'string', // string
+     *     'orderByRaw' => 'string', // string
+     * ];
+     * 调用点: exam_center/app/Service/Implement/ExamServiceImpl.php:4099（经 App\Integration\PaperJsonRpcClient::getQuestionsWithPapers）; exam_center/app/Service/Implement/ExamServiceImpl.php:4467（经 App\Integration\PaperJsonRpcClient::getQuestionsWithPapers）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'paper' => [
+     *             'final_total_score' => null, // mixed
+     *         ],
+     *         'paper_id' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 调用方读取字段（exam_center/app/Service/Implement/ExamServiceImpl.php::exportScoreRateList）；服务端实现: paper-center/app/JsonRpc/PaperService.php; paper-center/app/Service/Implement/PaperServiceImpl.php
      */
     public function getQuestionsWithPapers(array $params):array;
 

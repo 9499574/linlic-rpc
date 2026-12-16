@@ -15,6 +15,18 @@ interface FormServiceInterface
      * 获取填报表单
      * @param array $params
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'belong_to' => 2, // int
+     * ];
+     * 调用点: cycle-center/app/JsonRpc/GradTaskService.php:147（经 App\Integration\FormJsonRpcClient::fillingForms）; module-center/app/JsonRpc/ProjectItemService.php:86（经 App\Integration\FormJsonRpcClient::fillingForms）; module-center/app/JsonRpc/FinalAssessmentService.php:89（经 App\Integration\FormJsonRpcClient::fillingForms） 等共6处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'options' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: form-center/app/JsonRpc/FormService.php
      */
     public function fillingForms(array $params):array;
 
@@ -79,6 +91,32 @@ interface FormServiceInterface
      * 获取用户字段
      * @param array $params ['belong_to'=>1,'org_id'=>'-1'] belong_to:归属 1全局 2机构 org_id:机构id
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'belong_to' => 2, // int
+     *     'org_id' => '', // string
+     *     'system_id' => 'string', // string
+     *     'menu_id' => 'string', // string
+     * ];
+     * 调用点: admission-center/app/JsonRpc/NxGraduationExamineAbstractService.php:226（经 App\Integration\FormJsonRpcClient::getUserFields）; admission-center/app/Library/MenuSettingListField.php:250（经 App\Integration\FormJsonRpcClient::getUserFields）; admission-center/app/Service/Implement/EnrollMenuConf.php:184（经 App\Integration\FormJsonRpcClient::getUserFields） 等共56处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'options' => [
+     *             'label' => null, // mixed
+     *             'name' => null, // mixed
+     *             'optionItems' => null, // mixed
+     *             'multiple' => null, // mixed
+     *         ],
+     *         'type' => null, // mixed
+     *         'id' => null, // mixed
+     *         'kind' => null, // mixed
+     *         'kind_name' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 服务端实现: form-center/app/JsonRpc/FormService.php; form-center/app/Service/Implement/FillingFormTemplateServiceImpl.php；调用方读取字段: cycle-center/app/JsonRpc/CycleViewDataRegisterService.php::registerWithStudentField; cycle-center/app/Service/Implement/CyclePlanServiceImpl.php::getEndSetForm
      */
     public function getUserFields(array $params): array;
 
@@ -192,6 +230,24 @@ interface FormServiceInterface
      * @param int $org_id
      * @param string $menu_id
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'template_cate_id' => '', // string
+     *     'org_id' => 0, // int
+     *     'menu_id' => '', // string
+     * ]
+     * 调用点: admission-center/app/Service/Implement/EnrollServiceImpl.php:187（经 App\Integration\FormJsonRpcClient::templateCateIdGetFormList）; admission-center/app/Service/Implement/EnrollServiceImpl.php:983（经 App\Integration\FormJsonRpcClient::templateCateIdGetFormList）; admission-center/app/Service/Implement/AdmissionExamUserServiceImpl.php:61（经 App\Integration\FormJsonRpcClient::templateCateIdGetFormList） 等共26处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'template_name' => null, // mixed
+     *         'filling_form_template_id' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 调用方读取字段（supervision-center/app/Service/Implement/SupervisionFeedbackServiceImpl.php::addForm; supervision-center/app/Service/Implement/SurveyPublishServiceImpl.php::getAddForm; supervision-center/app/Service/Implement/VotePublishServiceImpl.php::getAddForm）；服务端实现: form-center/app/JsonRpc/FormService.php
      */
     public function templateCateIdGetFormList(string $template_cate_id, int $org_id,string $menu_id):array;
 
@@ -215,6 +271,30 @@ interface FormServiceInterface
      * 获取填报表单填写数据
      * @param string $filling_form_id 填报表单id
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $filling_form_id = ''; // string
+     * 调用点: skill-center/app/Service/Implement/CallingAccessScoreServiceImpl.php:165（经 App\Integration\FormJsonRpcClient::getFillData）; teaching-activity-center/app/Service/Implement/TeachingActivityServiceImpl.php:12643（经 App\Integration\FormJsonRpcClient::getFillData）; teaching-activity-center/app/Service/Implement/TeachingActivityServiceImpl.php:16580（经 App\Integration\FormJsonRpcClient::getFillData） 等共4处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'additional_fields' => [
+     *         'score' => null, // mixed
+     *         'target_uid' => null, // mixed
+     *     ],
+     *     'org_id' => null, // mixed
+     *     'system_id' => null, // mixed
+     *     'menu_id' => null, // mixed
+     *     'created_by' => null, // mixed
+     *     'filling_form_template_id' => null, // mixed
+     *     'callback' => [
+     *         'rpc' => null, // mixed
+     *         'params' => [
+     *             'ticket' => null, // mixed
+     *         ],
+     *     ],
+     * ];
+     * 响应依据: 调用方读取字段（skill-center/app/Service/Implement/CallingAccessScoreServiceImpl.php::formScoreCallback）；服务端实现: form-center/app/JsonRpc/FormService.php
      */
     public function getFillData(string $filling_form_id):array;
 
@@ -222,6 +302,20 @@ interface FormServiceInterface
      * 获取填报表单填写结果数据
      * @param array $filling_form_ids
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $filling_form_ids = ['']; // array<string>
+     * 调用点: admission-center/app/Service/Implement/EnrollServiceImpl.php:1040（经 App\Integration\FormJsonRpcClient::getFillResultData）; admission-center/app/Service/Implement/AdmissionFrontDeskServiceImpl.php:1469（经 App\Integration\FormJsonRpcClient::getFillResultData）; mooc-center/app/Service/Implement/CourseDetailServiceImpl.php:1378（经 App\Integration\FormJsonRpcClient::getFillResultData） 等共13处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'filling_form_template_id' => null, // mixed
+     *         'filling_fields' => null, // mixed
+     *         'filling_form_id' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 调用方读取字段（supervision-center/app/Service/Implement/SupervisionFeedbackScoreServiceImpl.php::scoreCallBack; supervision-center/app/Service/Implement/SupervisionFeedbackRectifyServiceImpl.php::list; supervision-center/app/Service/Implement/SupervisionFeedbackRectifyServiceImpl.php::form 等共7处）；服务端实现: form-center/app/JsonRpc/FormService.php
      */
     public function getFillResultData(array $filling_form_ids):array;
 
@@ -280,6 +374,23 @@ interface FormServiceInterface
     /**
      * 获取表单远程数据
      * @param array $params ['menu_id'=>"","system_id"=>"","user_range"=>[],"widget_type"=>""]
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'menu_id' => '', // string
+     *     'system_id' => '', // string
+     *     'user_range' => [], // array
+     *     'widget_type' => 'user', // string
+     *     'page' => 1, // int
+     *     'limit' => 99999, // int
+     * ];
+     * 调用点: user-center/app/Service/Implement/UserBatchRpcServiceImpl.php:512（经 App\Integration\FormServiceClient::getWidgetOptions）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'list' => [], // array
+     * ];
+     * 响应依据: 服务端实现: form-center/app/JsonRpc/FormService.php; form-center/app/Service/Implement/FillingFormServiceImpl.php
      */
     public function getWidgetOptions(array $params);
 
@@ -309,6 +420,31 @@ interface FormServiceInterface
      * @param string $handler
      * @param array $params
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'handler' => 'SCSRMYJSKT', // string
+     *     'params' => [
+     *         'org_id' => '786313107839115264', // string
+     *         'system_id' => '786315050300989440', // string
+     *         'uid' => '', // string
+     *         'add_from_id_list' => [
+     *             [
+     *                 'menu_id' => 'menu-844237828610408449-678977296396271616', // string
+     *                 'form_template_id' => '844236766171910144', // string
+     *             ],
+     *         ],
+     *     ],
+     * ]
+     * 调用点: user-center/app/Service/Custom/Scsrm.php:100（经 App\Integration\FormServiceClient::executeHandler）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'code' => 1, // int
+     *     'msg' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: form-center/app/JsonRpc/FormService.php; form-center/app/Service/Implement/FillingFormServiceImpl.php
      */
     public function executeHandler(string $handler,array $params): array;
 
@@ -318,6 +454,20 @@ interface FormServiceInterface
      * @param string $uid 用户id
      * @param string $menuId 菜单id
      * @param string $systemId 系统id
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'formId' => '844236766171910144', // string
+     *     'uid' => '', // string
+     *     'menuId' => 'menu-844237828610408449-678977296396271616', // string
+     *     'systemId' => '', // string
+     * ]
+     * 调用点: user-center/app/Service/Custom/Scsrm.php:78（经 App\Integration\FormServiceClient::isUserFormExist）; user-center/app/Service/Custom/Scsrm.php:79（经 App\Integration\FormServiceClient::isUserFormExist）; user-center/app/Service/Custom/Scsrm.php:80（经 App\Integration\FormServiceClient::isUserFormExist）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = false; // bool
+     * 响应依据: 实现方法返回类型声明（form-center/app/JsonRpc/FormService.php; form-center/app/Service/Implement/FillingFormServiceImpl.php）
      * */
     public function isUserFormExist($formId,$uid,$menuId,$systemId): bool;
 
@@ -333,6 +483,33 @@ interface FormServiceInterface
      * 用户表单初始化【开通系统复制机构系统表单】
      * @param array $data
      * @return bool
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $data = [
+     *     [
+     *         'filling_form_template_id' => 'string', // string
+     *         'org_id' => 0, // int
+     *         'system_id' => -1, // int
+     *         'menu_id' => '-1', // string
+     *         'belong_to' => 2, // int
+     *         'template_type' => 'string', // string
+     *         'template_cate_id' => 'string', // string
+     *         'template_name' => '', // string
+     *         'template_fields' => 'string', // string
+     *         'template_status' => 'string', // string
+     *         'template_remark' => 'string', // string
+     *         'full_score' => 0.0, // float
+     *         'created_at' => '', // string
+     *         'updated_at' => '', // string
+     *         'created_by' => 0, // int
+     *         'updated_by' => 0, // int
+     *     ],
+     * ];
+     * 调用点: org-center/app/Service/Implement/SystemMenuInitServiceImpl.php:291（经 App\Integration\FormJsonRpcClient::orgUserFormInit）; org-center/app/Service/Implement/SystemMenuInitServiceImpl.php:404（经 App\Integration\FormJsonRpcClient::orgUserFormInit）; org-center/app/Service/Implement/SystemMenuInitServiceImpl.php:764（经 App\Integration\FormJsonRpcClient::orgUserFormInit）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = true; // bool
+     * 响应依据: 服务端实现: form-center/app/JsonRpc/FormService.php; form-center/app/Service/Implement/FillingFormTemplateServiceImpl.php
      */
     public function orgUserFormInit(array $data):bool;
 
@@ -363,6 +540,30 @@ interface FormServiceInterface
      * @param null $formTemplateId
      * @param string $type
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'params' => [
+     *         'org_id' => 'string', // string
+     *         'menu_id' => '', // string
+     *         'filling_form_id' => '', // string
+     *         'system_id' => '', // string
+     *         'filling_form_template_id' => '', // string
+     *         'uid' => '', // string
+     *     ],
+     *     'formTemplateId' => '', // string
+     *     'type' => 'org', // string
+     * ]
+     * 调用点: module-center/app/Service/Implement/ProjectCenterServiceImpl.php:98（经 App\Integration\FormJsonRpcClient::getUseForm）; module-center/app/Service/Implement/FinalAssessmentServiceImpl.php:1612（经 App\Integration\FormJsonRpcClient::getUseForm）; skill-center/app/Service/Implement/CallingAccessScoreServiceImpl.php:128（经 App\Integration\FormJsonRpcClient::getUseForm） 等共8处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'system_manager_edit_btn' => null, // mixed
+     *     'filling_fields' => null, // mixed
+     *     'template_fields' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: form-center/app/JsonRpc/FormService.php; form-center/app/Service/Implement/FillingFormServiceImpl.php
      */
     public function getUseForm(array $params, $formTemplateId = null, string $type = ''): array;
 
@@ -411,6 +612,14 @@ interface FormServiceInterface
      * 开通系统复制机构系统表单初始化（redis）
      * @param string $redisKey
      * @return bool
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $redisKey = ''; // string
+     * 调用点: org-center/app/Service/Implement/DataMigrateServiceImpl.php:394（经 App\Integration\FormJsonRpcClient::orgCopyFormInitRedis）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = false; // bool
+     * 响应依据: 实现方法返回类型声明（form-center/app/JsonRpc/FormService.php）
      */
     public function orgCopyFormInitRedis(string $redisKey):bool;
 

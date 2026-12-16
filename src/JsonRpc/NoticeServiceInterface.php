@@ -108,6 +108,29 @@ interface NoticeServiceInterface
      * 添加规则配置详情数据
      * @param array $data
      * @return bool
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $data = [
+     *     [
+     *         'org_id' => '', // string
+     *         'system_id' => '', // string
+     *         'menu_id' => 'string', // string
+     *         'title' => 'string', // string
+     *         'event_type' => 'string', // string
+     *         'user_object' => 'string', // string
+     *         'config_content' => 'string', // string
+     *         'set_time' => '2026-01-01 00:00:00', // string
+     *         'created_at' => '', // string
+     *         'updated_at' => '', // string
+     *         'created_by' => 0, // int
+     *         'updated_by' => 0, // int
+     *     ],
+     * ];
+     * 调用点: org-center/app/Service/Implement/SystemMenuInitServiceImpl.php:474（经 App\Integration\NoticeJsonRpcClient::addNoticeConfDetailData）; org-center/app/Service/Implement/DataMigrateServiceImpl.php:727（经 App\Integration\NoticeJsonRpcClient::addNoticeConfDetailData）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = false; // bool
+     * 响应依据: 实现方法返回类型声明（message-center/app/JsonRpc/NoticeService.php; message-center/app/Service/Implement/NoticeConfigDetailServiceImpl.php）
      */
     public function addNoticeConfDetailData(array $data):bool;
 
@@ -115,6 +138,27 @@ interface NoticeServiceInterface
      * 根据内容推送消息
      * @param $params
      * @return bool
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => 'string', // string
+     *     'system_id' => 'string', // string
+     *     'menu_id' => 'string', // string
+     *     'data' => [
+     *         [
+     *             'notice_title' => '出科申请未完成考核项提醒', // string
+     *             'push_time' => '', // string
+     *             'push_content' => '', // string
+     *             'push_uid' => 'string', // string
+     *             'push_object_value_uid' => [], // array
+     *         ],
+     *     ],
+     * ];
+     * 调用点: cycle-center/app/Service/Implement/CycleViewStudentServiceImpl.php:3961（经 App\Integration\NoticeJsonRpcClient::contentPushNotice）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = false; // bool
+     * 响应依据: 服务端实现: message-center/app/JsonRpc/NoticeService.php
      */
     public function contentPushNotice($params):bool;
 

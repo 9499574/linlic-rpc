@@ -152,6 +152,23 @@ interface CycleViewServiceInterface
 
 
     //指定用户的轮转手册及填写数量(指定我的轮转手册菜单)
+    /**
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'user_gen_ids' => null, // mixed
+     *     'uid' => 'string', // string
+     *     'menu_id' => 'string', // string
+     *     'org_id' => 'string', // string
+     *     'train_types' => ['1', '2', '5'], // array<string>
+     * ];
+     * 调用点: user-center/app/Service/Implement/UserServiceImpl.php:2255（经 App\Integration\CycleViewJsonRpcClient::getUserGenTrainTypeData）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     '<dynamic_key>' => null, // mixed（动态键）
+     * ];
+     * 响应依据: 服务端实现: cycle-center/app/JsonRpc/CycleViewService.php; cycle-center/app/Service/Implement/CycleViewStudentServiceImpl.php；调用方读取字段: user-center/app/Service/Implement/UserServiceImpl.php::getUserPracticeArchive
+     */
     public function getUserGenTrainTypeData(array $params):array;
 
     /**
@@ -165,6 +182,23 @@ interface CycleViewServiceInterface
      * 获取带教老师带教学生
      * @param array $params 'org_id'=>'机构ID','menu_id'=>'轮转总览菜单ID 支持传依赖了轮转总览菜单的依赖菜单ID','start_date'=>'开始日期','end_date'=>'结束日期','teacher_ids'=>'带教老师ID数组'
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => 'string', // string
+     *     'menu_id' => [], // array
+     *     'start_date' => '2026-01-01 00:00:00', // string
+     *     'end_date' => '2026-01-01 00:00:00', // string
+     *     'teacher_ids' => [], // array
+     *     'return_user_gen_id' => true, // bool
+     * ];
+     * 调用点: attendance-center/app/Service/Implement/AttendanceQRCodeServiceImpl.php:154（经 App\Integration\CycleViewJsonRpcClient::getTeachersTeachingStudents）; attendance-center/app/Service/Implement/AttendanceQRCodeServiceImpl.php:270（经 App\Integration\CycleViewJsonRpcClient::getTeachersTeachingStudents）; form-center/app/Service/Implement/UserComprehensiveAssessmentServiceImpl.php:1576（经 App\Integration\CycleViewJsonRpcClient::getTeachersTeachingStudents） 等共5处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     '<dynamic_key>' => null, // mixed（动态键）
+     * ];
+     * 响应依据: 服务端实现: cycle-center/app/JsonRpc/CycleViewService.php; cycle-center/app/Service/Implement/CycleViewStudentServiceImpl.php；调用方读取字段: module-center/app/Service/Implement/SchedulingDetailsServiceImpl.php::getPageList
      */
     public function getTeachersTeachingStudents(array $params):array;
 

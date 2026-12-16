@@ -38,6 +38,17 @@ interface UserServiceInterface
     * 根据机构id，获取到机构下用户的数量信息
     * @param string $orgId 机构的id编号
     * @return array。比如['set_count'=>100,'has_count'=>2],其中set_count为空字符串的时候，表示还没有进行设置
+    *
+    * 实际请求参数示例（检索自实际 RPC 调用点）:
+    * $orgId = ''; // string
+    * 调用点: org-center/app/Service/Implement/OrganizationServiceImpl.php:103（经 App\Integration\UserJsonRpcClient::getOrgUserCount）
+    *
+    * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+    * $result = [
+    *     'set_count' => null, // mixed
+    *     'has_count' => null, // mixed
+    * ];
+    * 响应依据: 服务端实现: user-center/app/JsonRpc/UserService.php
     */
     public function getOrgUserCount($orgId): array;
 
@@ -62,6 +73,23 @@ interface UserServiceInterface
     * @param $uidArr 数组类型，表示用户的uid数组
     * @$colArr:数组类型，表示要获取到的字段值，如['user_name','true_name']。如果不填，则默认返回最基本的信息
     * @return array。如：[['user_name'=>'xxx','true_name'=>'yyy','mobphone'=>'ccx'],['user_name'=>'yx15','true_name'=>'95s','mobphone'=>'ccx']]
+    *
+    * 实际请求参数示例（检索自实际 RPC 调用点）:
+    * // 按接口形参名组装
+    * [
+    *     'uidArr' => [''], // array<string>
+    *     'colArr' => ['uid', 'true_name'], // array<string>
+    * ]
+    * 调用点: attendance-center/app/Service/Implement/OnSiteSignServiceImpl.php:766（经 App\Integration\UserJsonRpcClient::getUserByUidArr）; exam_center/app/Service/Implement/ExamAutoPublishServiceImpl.php:159（经 App\Integration\UserJsonRpcClient::getUserByUidArr）; exam_center/app/Service/Implement/ExamServiceImpl.php:5613（经 App\Integration\UserJsonRpcClient::getUserByUidArr） 等共24处调用
+    *
+    * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+    * $result = [
+    *     [
+    *         'true_name' => null, // mixed
+    *         'hd_id' => null, // mixed
+    *     ],
+    * ];
+    * 响应依据: 调用方读取字段（attendance-center/app/Service/Implement/OnSiteSignServiceImpl.php::getSignQrUrl; exam_center/app/Service/Implement/ExamServiceImpl.php::calculateAverageByUid; form-center/app/Service/Implement/FillingFormServiceImpl.php::toUserValue 等共10处）；服务端实现: user-center/app/JsonRpc/UserService.php
     */
     public function getUserByUidArr($uidArr, $colArr = []): array;
 
@@ -120,6 +148,34 @@ interface UserServiceInterface
      * @param $params ['orgId'=>$orgId,'ccmtvWhere'=>string|array,'where'=>string|array,'ridWhere'=>string|array,'columnArr'=>array,'systemIdArr'=>array,'columnArr'=>[],'uidArr'=>[],'showFieldName'=>false,'limit'=>0]
      * limit字段控制分页每页显示的条数。如果传0，则返回的数组不带分页格式，如果传非0的数值，则表示进行分页，返回的数组带分页格式。
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'orgId' => '', // string
+     *     'ccmtvWhere' => 'string', // string
+     *     'systemId' => '', // string
+     *     'uidArr' => [], // array
+     *     'system_id' => '', // string
+     *     'ridWhere' => 'string', // string
+     *     'columnArr' => ['uid'], // array<string>
+     *     'where' => [
+     *         'uid' => 'string', // string
+     *         '<dynamic_key>' => 'string', // string（动态键）
+     *     ],
+     *     'showFieldName' => true, // bool
+     *     'limit' => 0, // int
+     *     'page' => 0, // int
+     *     'systemIdArr' => [], // array
+     *     'show_high_manage' => true, // bool
+     *     'orderBy' => ['id', 'asc'], // array<string>
+     * ];
+     * 调用点: rule-engine/app/JsonRpc/UserJsonRpcClient.php:68; admission-center/app/Traits/SearchParamsTrait.php:73（经 App\Integration\UserJsonRpcClient::getUserFieldByWhereRpc）; admission-center/app/Service/Implement/NxGraduationExamineServiceImpl.php:92（经 App\Integration\UserJsonRpcClient::getUserFieldByWhereRpc） 等共69处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'list' => [], // array
+     * ];
+     * 响应依据: 服务端实现: user-center/app/JsonRpc/UserService.php; user-center/app/Service/Implement/UserFieldServiceImpl.php
      */
     public function getUserFieldByWhereRpc($params): array;
     ///////////////////////////////////【最新、最全的查找方式】////////////////////////////////////////
@@ -132,6 +188,37 @@ interface UserServiceInterface
      * @param string $systemId
      * @param bool $showFieldName
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'orgId' => '', // string
+     *     'uidArr' => [
+     *         null, // mixed
+     *     ], // array<string>（含 mixed 元素）
+     *     'columnArr' => ['hd_id'], // array<string>
+     *     'systemId' => '', // string
+     *     'showFieldName' => false, // bool
+     * ]
+     * 调用点: form-center/app/Service/Implement/TrainingExpenseServiceImpl.php:57; rule-engine/app/JsonRpc/UserJsonRpcClient.php:105; admission-center/app/Traits/UserFieldIdTonNameConvertTrait.php:92（经 App\Integration\UserJsonRpcClient::getUserInfo） 等共228处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         '<dynamic_key>' => null, // mixed（动态键）
+     *         'hd_id' => null, // mixed
+     *         'true_name' => null, // mixed
+     *         'mobphone' => null, // mixed
+     *         'user_name' => null, // mixed
+     *         'uid' => null, // mixed
+     *         'wx_openid' => null, // mixed
+     *         'wxwork_id' => null, // mixed
+     *         'username' => null, // mixed
+     *         'role_id' => null, // mixed
+     *         'ccmtv_uid' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 服务端实现: user-center/app/JsonRpc/UserService.php; user-center/app/Service/Implement/UserFieldServiceImpl.php；调用方读取字段: admission-center/app/Service/Implement/AdmissionPlanServiceImpl.php::getFormFields; attendance-center/app/JsonRpc/LeaveService.php::getCertModuleDataDetail
      */
     public function getUserInfo(string $orgId,array $uidArr,array $columnArr, string $systemId='',bool $showFieldName=false):array;
 
@@ -153,6 +240,18 @@ interface UserServiceInterface
      * 机构开通系统 初始化角色权限数据
      * @param array $params
      * @return bool
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'new_system_id' => '', // string
+     *     'created_by' => 0, // int
+     *     'menu_data' => [], // array
+     * ];
+     * 调用点: org-center/app/Service/Implement/SystemInitServiceImpl.php:73（经 App\Integration\UserJsonRpcClient::orgSystemRolePower）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = true; // bool
+     * 响应依据: 服务端实现: user-center/app/JsonRpc/UserService.php
      */
     public function orgSystemRolePower(array $params): bool;
 
@@ -206,6 +305,22 @@ interface UserServiceInterface
      * @param int $org_id
      * @param array $user_name ['aaa','bbb'];
      * @return array ['aaa'=>1111,'bbb'=>2222]
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'org_id' => 0, // int
+     *     'user_name' => [
+     *         null, // mixed
+     *     ], // array<string>（含 mixed 元素）
+     * ]
+     * 调用点: attendance-center/app/Service/Implement/ApiPushServiceImpl.php:77（经 App\Integration\UserJsonRpcClient::getUserNameById）; cycle-center/app/Service/OpenApi/CycleInfoServiceImpl.php:62（经 App\Integration\UserJsonRpcClient::getUserNameById）; cycle-center/app/Service/Implement/CycleApiPushServiceImpl.php:372（经 App\Integration\UserJsonRpcClient::getUserNameById） 等共8处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     '<dynamic_key>' => null, // mixed（动态键）
+     * ];
+     * 响应依据: 服务端实现: user-center/app/JsonRpc/UserService.php；调用方读取字段: attendance-center/app/Service/Implement/ApiPushServiceImpl.php::pushStudentLeaveLog; cycle-center/app/Service/OpenApi/CycleInfoServiceImpl.php::getStudentRotationTeacherInfo
      */
     public function getUserNameById(int $org_id, array $user_name): array;
 
@@ -284,12 +399,67 @@ interface UserServiceInterface
      * 新增用户
      * @param array $params ["system_id","form_info"] //form_info是用户表单信息
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'system_id' => 'string', // string
+     *     'form_info' => [
+     *         'user_system_role_id' => [], // array
+     *         'user_name' => 'string', // string
+     *         'mobphone' => 'string', // string
+     *         'pass_word' => 'string', // string
+     *         'sex' => 0, // int
+     *         'true_name' => '', // string
+     *         'user_status' => '1', // string
+     *     ],
+     * ];
+     * 调用点: admission-center/app/Service/Implement/TouristServiceImpl.php:116（经 App\Integration\UserJsonRpcClient::addUser）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'code' => 1, // int
+     *     'msg' => 'success', // string
+     * ];
+     * 响应依据: 服务端实现: user-center/app/JsonRpc/UserService.php; user-center/app/Service/Implement/UserServiceImpl.php; user-center/app/Service/Implement/PasswordPolicyServiceImpl.php
      */
     public function addUser(array $params): array;
 
     //获取用户角色列表
+    /**
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'system_id' => 'string', // string
+     * ];
+     * 调用点: exam_center/app/Service/Implement/ExamServiceImpl.php:3914（经 App\Integration\UserJsonRpcClient::getUserRoloList）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'label' => null, // mixed
+     *         'value' => null, // mixed
+     *         'role_attr_id' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 服务端实现: user-center/app/JsonRpc/UserService.php; user-center/app/Service/Implement/UserRoleServiceImpl.php
+     */
     public function getUserRoloList($params):array;
     //获取用户角色列表权限
+    /**
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'system_id' => 'string', // string
+     *     'role_id' => 'string', // string
+     * ];
+     * 调用点: exam_center/app/Service/Implement/ExamServiceImpl.php:3919（经 App\Integration\UserJsonRpcClient::getUserList）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'btn_list' => [
+     *         '<dynamic_key>' => null, // mixed（动态键）
+     *     ],
+     * ];
+     * 响应依据: 服务端实现: user-center/app/JsonRpc/UserService.php; user-center/app/Service/Implement/SystemMenuServiceImpl.php; user-center/app/Service/Implement/RoleAttrRelServiceImpl.php；调用方读取字段: exam_center/app/Service/Implement/ExamServiceImpl.php::userJoinExam
+     */
     public function getUserList($params):array;
 
     /**
@@ -303,6 +473,44 @@ interface UserServiceInterface
      * @param array $data
      * @param int $type 1添加 2更新
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'params' => [
+     *         'org_id' => 'string', // string
+     *         'system_id' => '798495468228210688', // string
+     *         'menu_id' => '', // string
+     *     ],
+     *     'data' => [
+     *         [
+     *             'uid' => 'string', // string
+     *             'form_info' => [
+     *                 'user_system_role_id' => [
+     *                     ['798495468228210688', '', '798495468429197313', '798495468429197314'], // array<string>
+     *                 ],
+     *             ],
+     *         ],
+     *     ],
+     *     'type' => 2, // int
+     * ]
+     * 调用点: admission-center/app/Amqp/Consumer/ReportManageAddUserNxwjwConsumer.php:120（经 App\Integration\UserJsonRpcClient::userBatchHandle）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'key' => null, // mixed
+     *     'row' => [
+     *         'status' => 0, // int
+     *         'userName' => null, // mixed
+     *         'message' => null, // mixed
+     *         'messageCh' => null, // mixed
+     *         'trace' => null, // mixed
+     *     ],
+     *     'id' => null, // mixed
+     *     'message' => null, // mixed
+     *     'trace' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: user-center/app/JsonRpc/UserService.php
      */
     public function userBatchHandle(array $params, array $data ,int $type):array;
 

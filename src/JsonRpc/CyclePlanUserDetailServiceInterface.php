@@ -78,6 +78,19 @@ interface CyclePlanUserDetailServiceInterface
      * 退培用户置灰轮转计划
      * @param array $params
      * * * @return bool
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'uid' => '', // string
+     *     'system_id' => '', // string
+     *     'org_id' => '', // string
+     *     'start_date' => '', // string
+     * ];
+     * 调用点: user-center/app/Service/Implement/UserServiceImpl.php:946（经 App\Integration\CyclePlanUserDetailJsonRpcClient::revokeUserPlan）; user-center/app/Service/Implement/UserServiceImpl.php:987（经 App\Integration\CyclePlanUserDetailJsonRpcClient::revokeUserPlan）; user-center/app/Service/Custom/Scsrm.php:125（经 App\Integration\CyclePlanUserDetailJsonRpcClient::revokeUserPlan）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = false; // bool
+     * 响应依据: 服务端实现: cycle-center/app/JsonRpc/CyclePlanUserDetailService.php; cycle-center/app/Service/Implement/CyclePlanUserDetailRpcServiceImpl.php
     * */
     public function revokeUserPlan(array $params):bool;
 
@@ -116,6 +129,25 @@ interface CyclePlanUserDetailServiceInterface
      * 'uids' => ['646006905047547904','646006905047547906'],
      * 'month' => '2026-08'
      * ]
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'month' => 'string', // string
+     *     'org_id' => '', // string
+     *     'system_id' => 'string', // string
+     *     'menu_id' => [0], // array<int>
+     *     'uids' => null, // mixed
+     * ];
+     * 调用点: attendance-center/app/Service/Implement/AttendanceRecordServiceImpl.php:1537（经 App\Integration\CycleViewJsonRpcClient::getEveryDayCyclePlanUserNumByMonth）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'day' => null, // mixed
+     *         'user_count' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 服务端实现: cycle-center/app/JsonRpc/CyclePlanUserDetailService.php; cycle-center/app/Service/Implement/CyclePlanUserDetailRpcServiceImpl.php
      */
     public function getEveryDayCyclePlanUserNumByMonth(array $params): array;
 
@@ -124,6 +156,28 @@ interface CyclePlanUserDetailServiceInterface
      * @param string $day Y-m-d
      * @param array $params ['org_id'='', 'system_id'='', 'menu_ids'=[], 'uids'=[],'page'=1,'limit'=10]
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'day' => '', // string
+     *     'params' => [
+     *         'org_id' => '', // string
+     *         'system_id' => 'string', // string
+     *         'menu_ids' => [0], // array<int>
+     *         'uids' => [], // array
+     *         'filter_uids' => null, // mixed
+     *         'page' => 1, // int
+     *         'limit' => 10, // int
+     *     ],
+     * ]
+     * 调用点: attendance-center/app/Service/Implement/AttendanceRecordServiceImpl.php:2024（经 App\Integration\CycleViewJsonRpcClient::getNotClockUser）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'list' => null, // mixed
+     * ];
+     * 响应依据: 调用方读取字段（attendance-center/app/Service/Implement/AttendanceRecordServiceImpl.php::calendarViewNoClockStatisticsDetail）；服务端实现: cycle-center/app/JsonRpc/CyclePlanUserDetailService.php; cycle-center/app/Service/Implement/CyclePlanUserDetailRpcServiceImpl.php
      */
     public function getNotClockUser(string $day, array $params): array;
 }

@@ -13,6 +13,30 @@ interface ResourceServiceInterface
      * @param string $ossUrl 临时文件地址
      * @param string $videoId 媒体文件ID，处理音视频文件时必传
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'orgId' => '', // string
+     *     'uId' => '', // string
+     *     'module' => 'admission-center', // string
+     *     'fileName' => '', // string
+     *     'ossUrl' => '', // string
+     *     'videoId' => '', // string
+     * ]
+     * 调用点: admission-center/app/Service/Implement/AdmissionTypeServiceImpl.php:606（经 App\Integration\ResourceRpcClient::tempFileTransferBucket）; admission-center/app/Service/Implement/AdmissionPlanServiceImpl.php:843（经 App\Integration\ResourceRpcClient::tempFileTransferBucket）; admission-center/app/Service/Implement/PromoPageSettingServiceImpl.php:124（经 App\Integration\ResourceJsonRpcClient::tempFileTransferBucket） 等共66处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'code' => 1, // int
+     *     'message' => '文件获取失败', // string
+     *     'data' => null, // mixed
+     *     'resource_id' => null, // mixed
+     *     'resource_endpoint' => null, // mixed
+     *     'resource_url' => null, // mixed
+     *     'resource_type' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: resource-center/app/JsonRpc/ResourceService.php；调用方读取字段: admission-center/app/Service/Implement/PromoPageSettingServiceImpl.php::imageUpload; cycle-center/app/Service/Implement/CycleBookServiceImpl.php::userInputUrlSwitch
      */
     public function tempFileTransferBucket(
         string $orgId,
@@ -39,6 +63,24 @@ interface ResourceServiceInterface
      * 获取文件信息
      * @param array $resource_id
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $resource_id = [
+     *     null, // mixed
+     * ]; // array<string>（含 mixed 元素）
+     * 调用点: admission-center/app/Service/Implement/AdmissionInfoServiceImpl.php:162（经 App\Integration\ResourceRpcClient::getFileInfo）; admission-center/app/Service/Implement/AdmissionTypeServiceImpl.php:563（经 App\Integration\ResourceRpcClient::getFileInfo）; admission-center/app/Service/Implement/AdmissionFrontDeskServiceImpl.php:472（经 App\Integration\ResourceRpcClient::getFileInfo） 等共75处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'resource_id' => null, // mixed
+     *         'resource_name' => null, // mixed
+     *         'resource_http_url' => null, // mixed
+     *         'video_id' => null, // mixed
+     *         'resource_type' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 服务端实现: resource-center/app/JsonRpc/ResourceService.php；调用方读取字段: attendance-center/app/Service/Implement/LeaveBaseService.php::formatResourceList; attendance-center/app/Resource/RevokeLeaveRecordResource.php::handleCustomResource
      */
     public function getFileInfo(array $resource_id): array;
 
@@ -85,6 +127,16 @@ interface ResourceServiceInterface
      * 网络文件上传(大文件不支持)
      * @param array $urlList
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $urlList = ['']; // array<string>
+     * 调用点: question-center/app/Service/Implement/OrganQuestionServiceImpl.php:6403（经 App\Integration\ResourceJsonRpcClient::networkFileUpload）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     '<dynamic_key>' => null, // mixed（动态键）
+     * ];
+     * 响应依据: 服务端实现: resource-center/app/JsonRpc/ResourceService.php；调用方读取字段: question-center/app/Service/Implement/OrganQuestionServiceImpl.php::networkFieldUploadOssTempFile
      */
     public function networkFileUpload(array $urlList):array;
 }

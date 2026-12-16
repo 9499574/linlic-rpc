@@ -23,6 +23,22 @@ interface AttendanceServiceInterface
      * 考勤管理-考勤列表-菜单设置的接口
      * @param array $params
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => null, // mixed
+     * ];
+     * 调用点: field-conf-center/app/Service/Implement/AttendanceConfServiceImpl.php:25（经 App\Integration\AttendanceRpcClient::getConf）; field-conf-center/app/Service/Implement/AttendanceConfServiceImpl.php:188（经 App\Integration\AttendanceRpcClient::getConf）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'set_attendance' => [], // array
+     *     'set_leave_normal' => [], // array
+     *     'set_atdc_sign' => [], // array
+     *     'set_leave' => null, // mixed
+     *     'app_sign_log' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: attendance-center/app/JsonRpc/AttendanceService.php; attendance-center/app/Service/Implement/AttendanceRuleServiceImpl.php；调用方读取字段: field-conf-center/app/Service/Implement/AttendanceConfServiceImpl.php::pageConf; field-conf-center/app/Service/Implement/AttendanceConfServiceImpl.php::appPageConf
      */
     public function getConfigs(array $params):array;
 
@@ -61,6 +77,40 @@ interface AttendanceServiceInterface
      * 考勤管理打卡-考勤列表-菜单设置的接口
      * @param array $params
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => null, // mixed
+     *     'role_attr_id' => null, // mixed
+     * ];
+     * 调用点: field-conf-center/app/Service/Implement/AttendanceSignConfServiceImpl.php:53（经 App\Integration\AttendanceRpcClient::getSignConf）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'global' => [
+     *         [
+     *             'model_type' => 'form', // string
+     *             'title' => '功能设置', // string
+     *             'field_key' => 'fun_set', // string
+     *             'content' => [
+     *                 [
+     *                     'field' => 'restore_sign_is_open_flow', // string
+     *                     'label' => '补卡是否开启审核流程', // string
+     *                     'type' => 'radio', // string
+     *                     'required' => true, // bool
+     *                     'options' => null, // mixed
+     *                     'defaultValue' => '考勤补卡', // string
+     *                 ],
+     *             ],
+     *             'values' => [
+     *                 'restore_sign_is_open_flow' => '1', // string
+     *                 'restore_sign_flow_tag_name' => '考勤补卡', // string
+     *             ],
+     *         ],
+     *     ],
+     *     'app_sign_log' => [], // array
+     * ];
+     * 响应依据: 服务端实现: attendance-center/app/JsonRpc/AttendanceService.php; attendance-center/app/Service/Implement/AttendanceRuleServiceImpl.php; attendance-center/app/Service/Implement/MenuConfServiceImpl.php
      */
     public function getSignConfigs(array $params):array;
 
@@ -82,6 +132,26 @@ interface AttendanceServiceInterface
      * 获取用户考勤签到/签退信息
      * @param array $params
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'select' => ['uid', 'rule_sign_id', 'attendance_rule_id', 'rule_shift_id', 'start_time', 'end_time'], // array<string>（共8种实际取值示例）
+     *     'uids' => [], // array
+     *     'date' => [
+     *         null, // mixed
+     *         '', // string
+     *     ], // array<string>（含 mixed 元素）
+     * ];
+     * 调用点: module-center/app/Service/Implement/AttendanceQueryServiceImpl.php:124（经 App\Integration\SchedulingJsonRpcClient::getUserAttendanceRuleSign）; module-center/app/Service/Implement/SchedulingDetailsServiceImpl.php:407（经 App\Integration\SchedulingJsonRpcClient::getUserAttendanceRuleSign）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'start_time' => null, // mixed
+     *         'uid' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 调用方读取字段（module-center/app/Service/Implement/AttendanceQueryServiceImpl.php::getAttendanceQueryList）；服务端实现: attendance-center/app/JsonRpc/AttendanceService.php; attendance-center/app/Service/Implement/AttendanceServiceImpl.php
      */
     public function getUserAttendanceRuleSign(array $params): array;
 

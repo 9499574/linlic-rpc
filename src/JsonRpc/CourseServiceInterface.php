@@ -15,6 +15,20 @@ interface CourseServiceInterface
      * 功能配置
      * @param $params
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => '-1', // string
+     *     'system_id' => '-1', // string
+     *     'menu_id' => '-1', // string
+     * ];
+     * 调用点: field-conf-center/app/Service/Implement/CourseConfServiceImpl.php:24（经 App\Integration\CourseRpcClient::getConfigs）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'detailSet' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: mooc-center/app/JsonRpc/CourseService.php; mooc-center/app/Service/Implement/CourseAddFormServiceImpl.php; mooc-center/app/Service/Implement/OperateSetServiceImpl.php；调用方读取字段: field-conf-center/app/Service/Implement/CourseConfServiceImpl.php::pageConf
      */
     public function getConfigs($params):array;
 

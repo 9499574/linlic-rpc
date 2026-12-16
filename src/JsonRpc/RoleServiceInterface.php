@@ -22,6 +22,20 @@ interface RoleServiceInterface
      * @param string $system_id
      * @return array
      * @deprecated 废弃
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'org_id' => 0, // int
+     *     'system_id' => '', // string
+     * ]
+     * 调用点: org-center/app/Service/Implement/SystemInitServiceImpl.php:103（经 App\Integration\RoleJsonRpcClient::getRoleGroupInitList）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     '-1' => '-1', // string
+     * ];
+     * 响应依据: 服务端实现: user-center/app/JsonRpc/RoleService.php
      */
     public function getRoleGroupInitList(int $org_id,string $system_id):array;
 
@@ -78,6 +92,22 @@ interface RoleServiceInterface
      * 更新用户角色
      * @param array $params ["org_id"=>1,"uid"=>'123',"role_id"=>['1','2'],"is_delete"=>0]  is_delete=1表示删除之前的数据组数据，否则是追加数据，该字段不必传
      * @return array  code=0表示成功，code=1表示失败，msg表示失败原因
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => null, // mixed
+     *     'uid' => null, // mixed
+     *     'role_id' => null, // mixed
+     *     'is_delete' => 0, // int
+     * ];
+     * 调用点: admission-center/app/Service/Implement/ReportManageServiceImpl.php:359（经 App\Integration\RoleJsonRpcClient::updateUserRole）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'code' => 1, // int
+     *     'msg' => 'success', // string
+     * ];
+     * 响应依据: 服务端实现: user-center/app/JsonRpc/RoleService.php
      */
     public function updateUserRole(array $params):array;
 

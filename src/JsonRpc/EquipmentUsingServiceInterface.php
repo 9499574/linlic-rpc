@@ -38,6 +38,40 @@ interface EquipmentUsingServiceInterface
      *      ]
      *  ]
      * ];
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'type' => 2, // int
+     *     'requestForm' => 'teaching-activity-center', // string
+     *     'businessId' => '', // string
+     *     'usingInfo' => [
+     *         'start_time' => '2026-01-01 00:00:00', // string
+     *         'end_time' => '2026-01-01 00:00:00', // string
+     *         'location' => 'string', // string
+     *         'name' => 'string', // string
+     *         'description' => '', // string
+     *         'use_room' => 1, // int
+     *     ],
+     *     'equipmentDetail' => [
+     *         [
+     *             'equipment_id' => 'string', // string
+     *             'use_num' => 'string', // string
+     *             'room_id' => 'string', // string
+     *             'equipment_room_id' => 'string', // string
+     *         ],
+     *     ],
+     *     'randomRoom' => false, // bool
+     * ]
+     * 调用点: teaching-activity-center/app/Service/Implement/TeachingActivityServiceImpl.php:9189（经 App\Integration\EquipmentUsingJsonRpcClient::useConfirm）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'code' => 1, // int
+     *     'msg' => '', // string
+     *     'data' => [], // array
+     * ];
+     * 响应依据: 服务端实现: skill-center/app/JsonRpc/EquipmentUsingService.php; skill-center/app/Service/Implement/EquipmentUsingRecordServiceImpl.php; skill-center/app/Service/Implement/RoomServiceImpl.php
      */
     public function useConfirm(int $type, string $requestForm, string $businessId, array $usingInfo, array $equipmentDetail, bool $randomRoom = false): array;
 
@@ -53,6 +87,24 @@ interface EquipmentUsingServiceInterface
      * 获取选择设备列表数据(同弹框选择设备)
      * @param $params
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => 'string', // string
+     *     'system_id' => 'string', // string
+     *     'menu_id' => 'string', // string
+     * ];
+     * 调用点: teaching-activity-center/app/Service/Implement/TeachingActivityServiceImpl.php:9644（经 App\Integration\EquipmentUsingJsonRpcClient::getListGroupByRoomRpc）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'equipment_name' => null, // mixed
+     *         'equipment_id' => null, // mixed
+     *         'equipment_room_count' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 服务端实现: skill-center/app/JsonRpc/EquipmentUsingService.php; skill-center/app/Service/Implement/EquipmentInfoServiceImpl.php; skill-center/app/Service/Implement/RoomServiceImpl.php
      */
     public function getListGroupByRoomRpc($params):array;
 }

@@ -16,6 +16,22 @@ interface SkillAssessServiceInterface
      * 技能考核-配置字段
      * @param $params ['org_id'=>-1]
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => -1, // int
+     * ];
+     * 调用点: field-conf-center/app/Service/Implement/SkillAssessConfServiceImpl.php:28（经 App\Integration\SkillAssessRpcClient::skillAssessConf）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'global' => [], // array
+     *     'add_skill_assess' => [], // array
+     *     'score_detail_list' => [], // array
+     *     'sign_detail_list' => [], // array
+     *     'arrange_detail' => [], // array
+     * ];
+     * 响应依据: 服务端实现: skill-center/app/JsonRpc/SkillAssessService.php; skill-center/app/JsonRpc/SkillAssessAbstractService.php
      */
     public function skillAssessConf($params):array;
 
@@ -67,6 +83,18 @@ interface SkillAssessServiceInterface
      * 技能考核查看-配置字段-学生端
      * @param $params ['org_id'=>-1]
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => -1, // int
+     * ];
+     * 调用点: field-conf-center/app/Service/Implement/SkillAssessViewConfServiceImpl.php:39（经 App\Integration\SkillAssessRpcClient::skillAssessViewConf）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'app_skill_assess' => [], // array
+     * ];
+     * 响应依据: 服务端实现: skill-center/app/JsonRpc/SkillAssessService.php; skill-center/app/JsonRpc/SkillAssessAbstractService.php
      */
     public function skillAssessViewConf($params):array;
 
@@ -81,6 +109,18 @@ interface SkillAssessServiceInterface
      * 技能考核查看-配置字段-考官端
      * @param $params ['org_id'=>-1]
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => -1, // int
+     * ];
+     * 调用点: field-conf-center/app/Service/Implement/SkillAssessViewExaminerConfServiceImpl.php:28（经 App\Integration\SkillAssessRpcClient::skillAssessViewExaminerConf）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'app_skill_assess' => [], // array
+     * ];
+     * 响应依据: 服务端实现: skill-center/app/JsonRpc/SkillAssessService.php; skill-center/app/JsonRpc/SkillAssessAbstractService.php
      */
     public function skillAssessViewExaminerConf($params):array;
 

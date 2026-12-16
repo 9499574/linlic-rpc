@@ -16,6 +16,22 @@ interface ExamServiceInterface
      * 考试-配置字段
      * @param $params ['org_id'=>-1]
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => null, // mixed
+     * ];
+     * 调用点: field-conf-center/app/Service/Implement/ExamConfServiceImpl.php:30（经 App\Integration\ExamRpcClient::examConf）; field-conf-center/app/Service/Implement/ExamConfServiceImpl.php:65（经 App\Integration\ExamRpcClient::examConf）; field-conf-center/app/Service/Implement/ExamUserServiceImpl.php:25（经 App\Integration\ExamRpcClient::examConf） 等共4处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'global' => [], // array
+     *     'exempt_exam' => [], // array
+     *     'add_exam' => [], // array
+     *     'situation_list' => [], // array
+     *     'monitor_list' => [], // array
+     * ];
+     * 响应依据: 服务端实现: exam_center/app/JsonRpc/ExamService.php; exam_center/app/JsonRpc/ExamAbstractService.php; exam_center/app/Service/Implement/ExamRegisterServiceImpl.php
      */
     public function examConf($params):array;
 

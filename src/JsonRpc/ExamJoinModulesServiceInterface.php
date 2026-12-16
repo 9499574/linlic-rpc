@@ -38,6 +38,29 @@ interface ExamJoinModulesServiceInterface
      * code 0 正常 1 异常
      * msg 异常信息
      * data 中有 exam_id 考试id 使用模块自己存储
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'module_business_id' => 0, // int
+     *     'module_name' => 'string', // string
+     *     'paper_id' => 'string', // string
+     *     'system_id' => 'string', // string
+     *     'menu_id' => 'string', // string
+     *     'exam_user_uids' => null, // mixed
+     *     'exam_number' => null, // mixed
+     * ];
+     * 调用点: mooc-center/app/Service/Implement/CourseServiceImpl.php:545（经 App\Integration\ExamJoinModulesJsonRpcClient::createModulesExam）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'code' => 1, // int
+     *     'msg' => '', // string
+     *     'data' => [
+     *         'exam_id' => null, // mixed
+     *     ],
+     *     'exam_data' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: exam_center/app/JsonRpc/ExamJoinModulesService.php; exam_center/app/Service/Implement/ExamJoinModulesServiceImpl.php; exam_center/app/Service/Implement/ExamServiceImpl.php
      */
     public function createModulesExam($params):array;
 
@@ -56,6 +79,28 @@ interface ExamJoinModulesServiceInterface
      *      ]
      * ]
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'system_id' => 'string', // string
+     *     'menu_id' => 'string', // string
+     *     'module_name' => 'string', // string
+     *     'module_business_id' => 'string', // string
+     *     'user_data' => [
+     *         [
+     *             'exam_id' => 'string', // string
+     *             'uid' => 'string', // string
+     *         ],
+     *     ],
+     * ];
+     * 调用点: mooc-center/app/Service/Implement/OperateSetServiceImpl.php:177（经 App\Integration\ExamJoinModulesJsonRpcClient::addModulesExamUser）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'code' => 1, // int
+     *     'msg' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: exam_center/app/JsonRpc/ExamJoinModulesService.php; exam_center/app/Service/Implement/ExamJoinModulesServiceImpl.php
      */
     public function addModulesExamUser($params):array;
 

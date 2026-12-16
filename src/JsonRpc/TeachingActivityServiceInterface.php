@@ -175,6 +175,62 @@ interface TeachingActivityServiceInterface
      * @param $param['schedule_class_config']  课程通知人员配置
      * @param $param['activity_annex_config'] 活动附件
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     [
+     *         'org_id' => 'string', // string
+     *         'system_id' => 'string', // string
+     *         'menu_id' => 'string', // string
+     *         'business_id' => 'string', // string
+     *         'plan_id' => 'string', // string
+     *         'plan_name' => '', // string
+     *         'name' => '', // string
+     *         'start_time' => '2026-01-01 00:00:00', // string
+     *         'end_time' => '2026-01-01 00:00:00', // string
+     *         'teaching_activity_type' => '', // string
+     *         'teaching_activity_level' => '', // string
+     *         'hd_id' => '', // string
+     *         'base_id' => '', // string
+     *         'teaching_activity_campus' => '', // string
+     *         'intro' => '', // string
+     *         'supervision_type' => '', // string
+     *         'choice_room' => [
+     *             'room_id' => 'string', // string
+     *             'room_time_range' => [], // array
+     *             'space_use_id' => 'string', // string
+     *         ],
+     *         'place' => '', // string
+     *         'equipment' => '', // string
+     *         'consumable' => '', // string
+     *         'user_object_users_config' => [
+     *             [
+     *                 'user_object' => 'user_type_1', // string
+     *                 'users' => [], // array
+     *             ],
+     *         ],
+     *         'activity_annex_config' => [
+     *             '<activity_annex_config_k>' => [
+     *                 [
+     *                     'resource_id' => 'string', // string
+     *                     'name' => 'string', // string
+     *                 ],
+     *             ], //（动态键）
+     *         ],
+     *         'course_name' => '', // string
+     *         'class_hour' => '', // string
+     *         'filling_form_week_input107671' => 'string', // string
+     *         'filling_form_type_select84297' => '', // string
+     *     ],
+     * ];
+     * 调用点: skill-center/app/Service/Implement/CoursePlanArrangeCourseServiceImpl.php:284（经 App\Integration\TeachingActivityJsonRpcClient::coursePlanToTeachingActivity）; skill-center/app/Service/Implement/TimetableServiceImpl.php:2933（经 App\Integration\TeachingActivityJsonRpcClient::coursePlanToTeachingActivity）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'code' => 1, // int
+     *     'msg' => 'success', // string
+     * ];
+     * 响应依据: 服务端实现: teaching-activity-center/app/JsonRpc/TeachingActivityService.php; teaching-activity-center/app/Service/Implement/TeachingActivityServiceImpl.php; teaching-activity-center/app/Service/Implement/OperateSetServiceImpl.php
      */
     public function coursePlanToTeachingActivity(array $params): array;
 
@@ -319,6 +375,21 @@ interface TeachingActivityServiceInterface
      * 向活动人员添加参与人
      * @param $params
      * @return bool
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'activity_id' => 0, // int
+     *     'user_type' => 'user_type_2', // string
+     *     'uid_list' => [
+     *         null, // mixed
+     *     ], // array<string>（含 mixed 元素）
+     *     'org_id' => 'string', // string
+     * ];
+     * 调用点: attendance-center/app/Service/Implement/OnSiteSignServiceImpl.php:1218（经 App\Integration\TeachingActivityRpcClient::addActivityUser）; attendance-center/app/Service/Implement/AttendanceRuleServiceImpl.php:1206（经 App\Integration\TeachingActivityRpcClient::addActivityUser）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = false; // bool
+     * 响应依据: 服务端实现: teaching-activity-center/app/JsonRpc/TeachingActivityService.php; teaching-activity-center/app/Service/Implement/TeachingActivityServiceImpl.php
      * */
     public function addActivityUser($params):bool;
 
@@ -419,6 +490,21 @@ interface TeachingActivityServiceInterface
      * 删除教学活动
      * @param array $params
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => 'string', // string
+     *     'menu_id' => '', // string
+     *     'whereRaw' => '', // string
+     * ];
+     * 调用点: skill-center/app/Service/Implement/TimetableServiceImpl.php:1560（经 App\Integration\TeachingActivityJsonRpcClient::delTeachingActivity）; skill-center/app/Service/Implement/TimetableServiceImpl.php:2865（经 App\Integration\TeachingActivityJsonRpcClient::delTeachingActivity）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'code' => 1, // int
+     *     'msg' => 'params error', // string
+     * ];
+     * 响应依据: 服务端实现: teaching-activity-center/app/JsonRpc/TeachingActivityService.php; teaching-activity-center/app/Service/Implement/TeachingActivityServiceImpl.php
      */
     public function delTeachingActivity(array $params): array;
 

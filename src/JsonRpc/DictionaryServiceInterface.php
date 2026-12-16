@@ -47,6 +47,28 @@ interface DictionaryServiceInterface
      * // ]
      * @user zhaodongsheng
      * @time 2024/1/22 17:26
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'dictKey' => '', // string
+     *     'orgId' => 0, // int
+     *     'systemId' => '', // string
+     *     'menuId' => [
+     *         null, // mixed
+     *     ], // array<string>（含 mixed 元素）
+     *     'keyword' => '', // string
+     * ]
+     * 调用点: admission-center/app/Traits/PlanTrait.php:77（经 App\Integration\DictionaryJsonRpcClient::getOptionByDictKey）; admission-center/app/Traits/PlanTrait.php:102（经 App\Integration\DictionaryJsonRpcClient::getOptionByDictKey）; admission-center/app/Traits/PlanTrait.php:118（经 App\Integration\DictionaryJsonRpcClient::getOptionByDictKey） 等共288处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'option_value' => null, // mixed
+     *         'option_label' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 服务端实现: dictionary-library/app/JsonRpc/DictionaryService.php; dictionary-library/app/Service/Implement/DictionaryOptionServiceImpl.php；调用方读取字段: form-center/app/JsonRpc/TeacherEvaluationService.php::teacherEvaluationField; form-center/app/JsonRpc/FurtherEducationFundService.php::funSetForm
      */
     public function getOptionByDictKey(string $dictKey, int $orgId, string $systemId = null, $menuId = null,string $keyword=''): array;
 
@@ -225,6 +247,21 @@ interface DictionaryServiceInterface
      * @user zhaodongsheng
      * @time 2024/1/26 11:15
      * @deprecated 不应该使用option_id查询标签,应使用option_value查询标签,请使用getOptionLabelByOptionValue方法
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'optionId' => '', // string
+     *     'dictKey' => 'user_info_own_directory', // string
+     *     'orgId' => null, // null
+     *     'systemId' => null, // null
+     *     'menuId' => null, // null
+     * ]
+     * 调用点: user-center/app/Dao/RoleFormDao.php:110（经 App\Integration\JsonRpcClient::getOptionByOptionId）; user-center/app/Dao/RoleFormDao.php:130（经 App\Integration\JsonRpcClient::getOptionByOptionId）; user-center/app/Service/Implement/RoleServiceImpl.php:247（经 App\Integration\JsonRpcClient::getOptionByOptionId） 等共4处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = 'string'; // string
+     * 响应依据: 实现方法返回类型声明（dictionary-library/app/JsonRpc/DictionaryService.php; dictionary-library/app/Service/Implement/DictionaryOptionServiceImpl.php）
      */
     public function getOptionLabelByOptionId(string $optionId, string $dictKey, string $orgId = null, string $systemId = null, string $menuId = null): string;
 
@@ -315,6 +352,30 @@ interface DictionaryServiceInterface
      *  //     }
      * @user zhaodongsheng
      * @time 2024/1/22 17:26
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'dictKeys' => [
+     *         null, // mixed
+     *         null, // mixed
+     *         'base_options', // string
+     *         'hd_options', // string
+     *     ], // array<string>（含 mixed 元素）
+     *     'orgId' => 0, // int
+     *     'systemId' => '', // string
+     *     'menuId' => '', // string
+     * ]
+     * 调用点: admission-center/app/JsonRpc/AdmissionExamService.php:552（经 App\Integration\DictionaryJsonRpcClient::getOptionByDictKeys）; cycle-center/app/Traits/CommonTrait.php:148（经 App\Integration\DictionaryJsonRpcClient::getOptionByDictKeys）; cycle-center/app/JsonRpc/CyclePlanSubTemplateDataInitService.php:28（经 App\Integration\DictionaryJsonRpcClient::getOptionByDictKeys） 等共65处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     '<dynamic_key>' => [
+     *         'dictType' => null, // mixed
+     *     ], //（动态键）
+     *     'hd_options' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: dictionary-library/app/JsonRpc/DictionaryService.php; dictionary-library/app/Service/Implement/DictionaryOptionServiceImpl.php；调用方读取字段: form-center/app/Service/Implement/NewFillingFormServiceImpl.php::toDictOptionItems; form-center/app/Service/Implement/FillingFormLogServiceImpl.php::toDictOptionItems
      */
     public function getOptionByDictKeys(array $dictKeys, int $orgId, string $systemId = null, $menuId = null): array;
 
@@ -344,6 +405,26 @@ interface DictionaryServiceInterface
      * //}
      * @user zhaodongsheng
      * @time 2024/2/26 11:54
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'orgId' => 0, // int
+     *     'optionLabels' => [
+     *         'dorm_type' => [], // array
+     *     ],
+     *     'systemId' => '', // string
+     *     'menuId' => '', // string
+     * ]
+     * 调用点: rule-engine/app/Service/Implement/DormServiceImpl.php:2193（经 App\Integration\DictionaryJsonRpcClient::getOptionValuesByOptionLabels）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'dorm_type' => [
+     *         '<dynamic_key>' => null, // mixed（动态键）
+     *     ],
+     * ];
+     * 响应依据: 服务端实现: dictionary-library/app/JsonRpc/DictionaryService.php; dictionary-library/app/Service/Implement/DictionaryOptionServiceImpl.php；调用方读取字段: rule-engine/app/Service/Implement/DormServiceImpl.php::importDorm
      */
     public function getOptionValuesByOptionLabels(int $orgId, array $optionLabels, string $systemId = null, string $menuId = null): array;
 
@@ -358,6 +439,21 @@ interface DictionaryServiceInterface
      * @return string 选项标签
      * @user zhaodongsheng
      * @time 2024/1/26 11:15
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'optionValue' => '', // string
+     *     'dictKey' => 'hd_options', // string
+     *     'orgId' => '', // string
+     *     'systemId' => '', // string
+     *     'menuId' => '', // string
+     * ]
+     * 调用点: module-center/app/Service/Implement/SchedulingDetailsServiceImpl.php:334（经 App\Integration\SchedulingJsonRpcClient::getOptionLabelByOptionValue）; module-center/app/Service/Implement/SchedulingDetailsServiceImpl.php:748（经 App\Integration\SchedulingJsonRpcClient::getOptionLabelByOptionValue）; module-center/app/Service/Implement/AttendanceCountServiceImpl.php:225（经 App\Integration\DictionaryJsonRpcClient::getOptionLabelByOptionValue） 等共4处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = 'string'; // string
+     * 响应依据: 实现方法返回类型声明（dictionary-library/app/JsonRpc/DictionaryService.php; dictionary-library/app/Service/Implement/DictionaryOptionServiceImpl.php）
      */
     public function getOptionLabelByOptionValue(string $optionValue, string $dictKey, string $orgId = null, string $systemId = null, string $menuId = null): string;
 
@@ -378,6 +474,26 @@ interface DictionaryServiceInterface
      * //}
      * @user zhaodongsheng
      * @time 2024/2/2 10:43
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'optionValues' => [
+     *         null, // mixed
+     *     ], // array<string>（含 mixed 元素）
+     *     'dictKey' => '', // string
+     *     'orgId' => '', // string
+     *     'systemId' => '', // string
+     *     'menuId' => '', // string
+     *     'keyword' => '', // string
+     * ]
+     * 调用点: admission-center/app/Traits/PlanTrait.php:83（经 App\Integration\DictionaryJsonRpcClient::getOptionLabelsByOptionValues）; admission-center/app/Traits/PlanTrait.php:108（经 App\Integration\DictionaryJsonRpcClient::getOptionLabelsByOptionValues）; admission-center/app/Traits/PlanTrait.php:113（经 App\Integration\DictionaryJsonRpcClient::getOptionLabelsByOptionValues） 等共127处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     '<dynamic_key>' => null, // mixed（动态键）
+     * ];
+     * 响应依据: 服务端实现: dictionary-library/app/JsonRpc/DictionaryService.php; dictionary-library/app/Service/Implement/DictionaryOptionServiceImpl.php；调用方读取字段: module-center/app/Service/Implement/SpecialFundingServiceImpl.php::getSpecialFundingList; module-center/app/Service/Implement/SpecialFundingServiceImpl.php::getCateName
      */
     public function getOptionLabelsByOptionValues(array $optionValues, string $dictKey, string $orgId = null, string $systemId = null, string $menuId = null,string $keyword=''): array;
 
@@ -404,6 +520,20 @@ interface DictionaryServiceInterface
      * @return bool
      * @user zhaodongsheng
      * @time 2024/3/29 14:05
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'dictKeys' => ['room_type', 'room_use'], // array<string>
+     *     'orgId' => '', // string
+     *     'systemId' => '', // string
+     *     'menuId' => '', // string
+     * ]
+     * 调用点: field-conf-center/app/Service/Implement/CommonConfServiceImpl.php:78（经 App\Integration\DictionaryServiceClient::initMenuDict）; field-conf-center/app/Service/Implement/CommonHandleServiceImpl.php:148（经 App\Integration\DictionaryServiceClient::initMenuDict）; skill-center/app/Controller/TestController.php:79（经 App\Integration\DictionaryJsonRpcClient::initMenuDict）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = true; // bool
+     * 响应依据: 服务端实现: dictionary-library/app/JsonRpc/DictionaryService.php; dictionary-library/app/Service/Implement/DictionaryServiceImpl.php; dictionary-library/app/Service/Implement/DictionaryOptionServiceImpl.php
      */
     public function initMenuDict(array $dictKeys, string $orgId, string $systemId, string $menuId): bool;
 
@@ -440,6 +570,19 @@ interface DictionaryServiceInterface
      * 获取机构可用字典key
      * @param string $orgId
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $orgId = ''; // string
+     * 调用点: form-center/app/JsonRpc/ComprehensiveAssessmentService.php:1216（经 App\Integration\DictionaryJsonRpcClient::getDictKeys）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'dict_name' => null, // mixed
+     *         'dict_key' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 服务端实现: dictionary-library/app/JsonRpc/DictionaryService.php; dictionary-library/app/Service/Implement/DictionaryServiceImpl.php；调用方读取字段: form-center/app/JsonRpc/ComprehensiveAssessmentService.php::getDictAttrOptions
      */
     public function getDictKeys(string $orgId): array;
 

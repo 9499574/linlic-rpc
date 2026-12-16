@@ -25,6 +25,18 @@ interface CyclePlanUserGenServiceInterface
      * @param string $org_id 机构ID
      * @param string $uid 用户ID
      * @return bool
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'org_id' => '', // string
+     *     'uid' => '', // string
+     * ]
+     * 调用点: attendance-center/app/Service/Implement/ApiPushServiceImpl.php:88（经 App\Integration\CycleViewJsonRpcClient::isCycleUser）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = false; // bool
+     * 响应依据: 实现方法返回类型声明（cycle-center/app/JsonRpc/CyclePlanUserGenService.php）
      */
     public function hasCycleData(string $org_id, string $uid): bool;
 
@@ -43,6 +55,30 @@ interface CyclePlanUserGenServiceInterface
      * @param string $start_date
      * @param string $end_date
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'orgId' => 0, // int
+     *     'menu_id' => '', // string
+     *     'userId' => '0', // string
+     *     'start_date' => '', // string
+     *     'end_date' => '', // string
+     * ]
+     * 调用点: user-center/app/Service/Implement/UserPortrayalServiceImpl.php:120（经 App\Integration\CyclePlanUserGenRpcClient::getUserPreviewInfo）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'ck_required' => [], // array
+     *     'current_hd' => '', // string
+     *     'current_enter_date' => '', // string
+     *     'current_leave_date' => '', // string
+     *     'total_count' => null, // mixed
+     *     'leaved_count' => null, // mixed
+     *     'start_date' => null, // mixed
+     *     'end_date' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: cycle-center/app/JsonRpc/CyclePlanUserGenService.php; cycle-center/app/Service/Implement/CycleLeaveDeptItemServiceImpl.php
      */
     public function getUserPreviewInfo(int $orgId,string $menu_id,string $userId,string $start_date = '',string $end_date = ''):array;
 

@@ -16,6 +16,14 @@ interface BeijingReportServiceInterface
      * 获取日志事件key
      * @param string $event_const
      * @return string
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $event_const = 'EVENT_UPLOAD_SENIOR_DOCTOR'; // string
+     * 调用点: user-center/app/Service/Implement/UserRoleServiceImpl.php:294（经 App\Integration\BeijingReportRpcClient::getEventKey）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = 'string'; // string
+     * 响应依据: 实现方法返回类型声明（cycle-center/app/JsonRpc/BeijingReportService.php）
      */
     public function getEventKey(string $event_const):string;
     /**
@@ -33,6 +41,33 @@ interface BeijingReportServiceInterface
      *     int $total_success 总成功数
      *     int $total_failed 总失败数
      * }
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'orgId' => '', // string
+     *     'teacherData' => [
+     *         'teacher_education' => null, // mixed
+     *         'teacher_info' => null, // mixed
+     *         'teacher_apply' => null, // mixed
+     *         'teacher_work' => null, // mixed
+     *     ],
+     *     'systemId' => '', // string
+     * ]
+     * 调用点: user-center/app/Controller/IndexController.php:231（经 App\Integration\BeijingReportRpcClient::uploadTeacherData）; user-center/app/Service/Implement/QhcgTeacherDataService.php:528（经 App\Integration\BeijingReportRpcClient::uploadTeacherData）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'results' => [
+     *         'teacher_info' => null, // mixed
+     *         'teacher_education' => null, // mixed
+     *         'teacher_work' => null, // mixed
+     *         'teacher_apply' => null, // mixed
+     *     ],
+     *     'total_success' => null, // mixed
+     *     'total_failed' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: cycle-center/app/JsonRpc/BeijingReportService.php
      */
     public function uploadTeacherData(string $orgId, array $teacherData, string $systemId): array;
 

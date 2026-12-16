@@ -24,6 +24,19 @@ interface SystemServiceInterface
      * 通过机构ID获取系统列表
      * @param string $org_id
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $org_id = ''; // string
+     * 调用点: admission-center/app/Service/Implement/PortalSetServiceImpl.php:98（经 App\Integration\SystemJsonRpcClient::orgSystemList）; form-center/app/JsonRpc/FormService.php:1283（经 App\Integration\SystemRpcClient::orgSystemList）; gansu-service/app/Service/Implement/SystemSummaryServiceImpl.php:76（经 App\Integration\SystemJsonRpcClient::orgSystemList） 等共33处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'system_id' => null, // mixed
+     *         'system_name' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 调用方读取字段（user-center/app/Service/Implement/RoleServiceImpl.php::treeList; user-center/app/Service/Implement/TeacherDeclarationServiceImpl.php::getSystemRoleData; user-center/app/Service/Implement/UserRoleServiceImpl.php::setQuickOperation 等共4处）；服务端实现: org-center/app/JsonRpc/SystemService.php; org-center/app/Service/Implement/OrgContractServiceImpl.php
      */
     public function orgSystemList(string $org_id):array;
 
@@ -46,6 +59,21 @@ interface SystemServiceInterface
      * @param string $org_id
      * @param string $system_id
      * @return mixed
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'org_id' => '', // string
+     *     'system_id' => '', // string
+     * ]
+     * 调用点: field-conf-center/app/Service/Implement/CommonConfServiceImpl.php:99（经 App\Integration\SystemJsonRpcClient::getSystemInfo）; flow-center/app/Traits/SystemInfoTrait.php:24（经 App\Integration\SystemJsonRpcClient::getSystemInfo）; message-center/app/Service/Implement/PushMessageLogServiceImpl.php:74（经 App\Integration\SystemJsonRpcClient::getSystemInfo） 等共27处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'system_level' => null, // mixed
+     *     'system_id' => null, // mixed
+     * ];
+     * 响应依据: 调用方读取字段（field-conf-center/app/Service/Implement/CommonConfServiceImpl.php::systemLevel; user-center/app/Traits/UserFieldIdToNameTrait.php::getSystemLevelIsGlobal; user-center/app/JsonRpc/StaffRoomService.php::getSystemLevel 等共23处）；服务端实现: org-center/app/JsonRpc/SystemService.php
      */
     public function getSystemInfo(string $org_id,string $system_id):array;
 
@@ -55,6 +83,26 @@ interface SystemServiceInterface
      * @param array $system_id
      * @param int $system_level
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'org_id' => 0, // int
+     *     'system_id' => [0], // array<string>
+     *     'system_level' => 1, // int
+     * ]
+     * 调用点: flow-center/app/Traits/SystemInfoTrait.php:50（经 App\Integration\SystemJsonRpcClient::getSystemLevelNormalStatusList）; form-center/app/Service/Implement/GenUserComprehensiveAssessmentServiceImpl.php:148（经 App\Integration\OrgJsonRpcClient::getSystemLevelNormalStatusList）; user-center/app/JsonRpc/UserGroupLogService.php:43（经 App\Integration\SystemRpcClient::getSystemLevelNormalStatusList） 等共17处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'system_name' => null, // mixed
+     *         'system_id' => null, // mixed
+     *         'system_icon' => null, // mixed
+     *         'system_description' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 调用方读取字段（user-center/app/JsonRpc/UserGroupLogService.php::moduleFields; user-center/app/JsonRpc/UserGroupLogService.php::getHistoryFields; user-center/app/JsonRpc/UserService.php::getFields 等共5处）；服务端实现: org-center/app/JsonRpc/SystemService.php; org-center/app/Service/Implement/OrgContractServiceImpl.php
      */
     public function getSystemLevelNormalStatusList(int $org_id,array $system_id=[],int $system_level=1):array;
 
@@ -95,6 +143,14 @@ interface SystemServiceInterface
      * 获取机构全局系统ID(有可能返回空)
      * @param int $orgId
      * @return string
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $orgId = 0; // int
+     * 调用点: admission-center/app/Service/Implement/AdmissionFrontDeskServiceImpl.php:1085（经 App\Integration\SystemJsonRpcClient::getOrgGlobalSystemId）; form-center/app/Service/Implement/FillingFormServiceImpl.php:1947（经 App\Integration\SystemRpcClient::getOrgGlobalSystemId）; mooc-center/app/Service/Components/SelectUserList.php:36（经 App\Integration\SystemRpcClient::getOrgGlobalSystemId） 等共8处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = ''; // string
+     * 响应依据: 服务端实现: org-center/app/JsonRpc/SystemService.php
      */
     public function getOrgGlobalSystemId(int $orgId):string;
 

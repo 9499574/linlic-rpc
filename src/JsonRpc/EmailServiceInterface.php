@@ -14,6 +14,25 @@ interface EmailServiceInterface
      *  org_username 机构账号
      *  org_password 机构密码
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'send_name' => null, // mixed
+     *     'send_email' => null, // mixed
+     *     'org_name' => null, // mixed
+     *     'org_domain' => '', // string
+     *     'org_username' => null, // mixed
+     *     'org_password' => null, // mixed
+     *     'org_id' => null, // mixed
+     * ];
+     * 调用点: org-center/app/Listener/OrgCreatedListener.php:47（经 App\Integration\EmailJsonRpcClient::passSendMail）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'code' => 0, // int
+     *     'msg' => '发送成功', // string
+     * ];
+     * 响应依据: 服务端实现: message-center/app/JsonRpc/EmailService.php; message-center/app/Service/Implement/RobotServiceImpl.php
      */
     public function passSendMail(array $params):array;
 
@@ -27,6 +46,24 @@ interface EmailServiceInterface
      * org_username 机构账号
      * org_password 机构密码
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'send_name' => 'string', // string
+     *     'send_email' => 'string', // string
+     *     'org_name' => 'string', // string
+     *     'org_domain' => '', // string
+     *     'org_username' => 'string', // string
+     *     'org_password' => 'string', // string
+     * ];
+     * 调用点: user-center/app/Service/Implement/UserServiceImpl.php:1192（经 App\Integration\EmailRpcClient::resetPassSendMail）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'code' => 0, // int
+     *     'msg' => '发送成功', // string
+     * ];
+     * 响应依据: 服务端实现: message-center/app/JsonRpc/EmailService.php; message-center/app/Service/Implement/RobotServiceImpl.php
      */
     public function resetPassSendMail(array $params):array;
 
@@ -34,6 +71,24 @@ interface EmailServiceInterface
      * 意见反馈 发送邮件
      * @param array $params
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'username' => 'string', // string
+     *     'question_title' => '', // string
+     *     'detail_link' => '', // string
+     *     'platform_name' => '意见反馈', // string
+     *     'date' => '', // string
+     *     'send_email' => 'string', // string
+     * ];
+     * 调用点: feedback-center/app/Task/sendEmailTask.php:49（经 App\Integration\EmailJsonRpcClient::feedbackSendMail）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'code' => 0, // int
+     *     'msg' => '发送成功', // string
+     * ];
+     * 响应依据: 服务端实现: message-center/app/JsonRpc/EmailService.php
      */
     public function feedbackSendMail(array $params):array;
 }

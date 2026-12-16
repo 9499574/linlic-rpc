@@ -22,6 +22,20 @@ interface QuestionServiceInterface
      * 题库-菜单设置
      * @param $params ['org_id'=>-1]
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => -1, // int
+     * ];
+     * 调用点: field-conf-center/app/Service/Implement/QuestionConfServiceImpl.php:30（经 App\Integration\QuestionRpcClient::questionConf）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'is_open_question' => [], // array
+     *     'use_ai_set' => [], // array
+     *     'info_search_field' => [], // array
+     * ];
+     * 响应依据: 服务端实现: question-center/app/JsonRpc/QuestionService.php; question-center/app/JsonRpc/QuestionAbstractService.php
      */
     public function questionConf(array $params):array;
 
@@ -30,6 +44,26 @@ interface QuestionServiceInterface
      * @columnArr
      * @param $where
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'columnArr' => ['sc_id', 'cate_type', 'created_by'], // array<string>
+     *     'where' => [
+     *         'sc_ids' => [], // array
+     *     ],
+     * ]
+     * 调用点: paper-center/app/Service/Implement/PaperTemplateServiceImpl.php:392（经 App\Integration\QuestionJsonRpcClient::getShowCateData）; paper-center/app/Service/Implement/PaperGroupServiceImpl.php:212（经 App\Integration\QuestionJsonRpcClient::getShowCateData）; paper-center/app/Service/Implement/PaperGroupServiceImpl.php:1271（经 App\Integration\QuestionJsonRpcClient::getShowCateData） 等共6处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'cate_type' => null, // mixed
+     *         'sc_id' => null, // mixed
+     *         'created_by' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 调用方读取字段（paper-center/app/Service/Implement/PaperTemplateServiceImpl.php::setGroupShowCateQuestion; paper-center/app/Service/Implement/PaperGroupServiceImpl.php::setQsType）；服务端实现: question-center/app/JsonRpc/QuestionService.php
      */
     public function getShowCateData(array $columnArr,$where):array;
 
@@ -62,6 +96,20 @@ interface QuestionServiceInterface
       * $params draw_num 抽题数量
       * 根据指定分类、指定题型获取题目ID集合
       *  return  [1=>['123','456','789'],2=>['123','456','789'],3=>['123','456','789']] 1,2,3 代表题型，每种题型都会返回指定抽题数量的题目集合 （共用题组的题目会放在相邻的位置）
+      *
+      * 实际请求参数示例（检索自实际 RPC 调用点）:
+      * $params = [
+      *     'sc_ids' => null, // mixed
+      *     'ques_types' => [], // array
+      *     'draw_num' => 100, // int
+      * ];
+      * 调用点: paper-center/app/Service/Implement/PaperTemplateServiceImpl.php:457（经 App\Integration\QuestionJsonRpcClient::getShowQuesTypeQids）; paper-center/app/Service/Implement/PaperGroupServiceImpl.php:597（经 App\Integration\QuestionJsonRpcClient::getShowQuesTypeQids）; practice-center/app/Service/Implement/ShowCateServiceImpl.php:72（经 App\Integration\QuestionRpcClient::getShowQuesTypeQids）
+      *
+      * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+      * $result = [
+      *     '<dynamic_key>' => null, // mixed（动态键）
+      * ];
+      * 响应依据: 服务端实现: question-center/app/JsonRpc/QuestionService.php; question-center/app/Service/Implement/OrganQuestionServiceImpl.php；调用方读取字段: paper-center/app/Service/Implement/PaperTemplateServiceImpl.php::setGroupShowCateQuestion; paper-center/app/Service/Implement/PaperGroupServiceImpl.php::synGroupQuesType
      * */
     public function getShowQuesTypeQids(array $params):array;
 
@@ -90,6 +138,16 @@ interface QuestionServiceInterface
     /**
      * 根据题目编号获取题目信息
      * $params qid
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $qid = ''; // string
+     * 调用点: paper-center/app/Service/Implement/PaperQuestionServiceImpl.php:411（经 App\Integration\QuestionJsonRpcClient::getQuestionInfo）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'ques_type' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: question-center/app/JsonRpc/QuestionService.php; question-center/app/Service/Implement/OrganQuestionServiceImpl.php；调用方读取字段: paper-center/app/Service/Implement/PaperQuestionServiceImpl.php::actUnQues
      */
     public function getQuestionInfo($qid):array;
 
@@ -118,6 +176,22 @@ interface QuestionServiceInterface
       * $params draw_num 抽题数量
       * 根据指定分类、指定题型获取题目ID集合
       *  return  [1=>['123','456','789'],2=>['123','456','789'],3=>['123','456','789']] 1,2,3 代表题型，每种题型都会返回指定抽题数量的题目集合 （共用题组的题目会放在相邻的位置）
+      *
+      * 实际请求参数示例（检索自实际 RPC 调用点）:
+      * $params = [
+      *     'sc_ids' => ['-1'], // array<string>
+      *     'ques_types' => [], // array
+      *     'draw_num' => 0, // int
+      * ];
+      * 调用点: paper-center/app/Service/Implement/PaperQuestionServiceImpl.php:728（经 App\Integration\QuestionJsonRpcClient::getWhereQuesTypeQids）
+      *
+      * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+      * $result = [
+      *     'code' => 0, // int
+      *     'msg' => 'data_error', // string
+      *     '<dynamic_key>' => null, // mixed（动态键）
+      * ];
+      * 响应依据: 服务端实现: question-center/app/JsonRpc/QuestionService.php; question-center/app/Service/Implement/OrganQuestionServiceImpl.php；调用方读取字段: paper-center/app/Service/Implement/PaperQuestionServiceImpl.php::updateNotSelectQuestion
      * */
     public function getWhereQuesTypeQids(array $params):array;
 

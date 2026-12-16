@@ -109,6 +109,55 @@ interface SystemMenuServiceInterface
      * @param array $where
      * @param string $where_row
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'select' => ['new_menu_name'], // array<string>
+     *     'where' => [
+     *         'menu_id' => '', // string
+     *         'org_id' => '', // string
+     *         'base_menu_id' => '', // string
+     *         'system_menu_status' => 1, // int
+     *         'system_id' => '', // string
+     *         'system_menu_id' => 'string', // string
+     *         'pid' => '', // string
+     *     ],
+     *     'where_row' => '', // string
+     * ]
+     * 调用点: admission-center/app/Helper/functions.php:382; attendance-center/app/Helper/functions.php:603; cycle-center/app/Helper/functions.php:285 等共309处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'menu_conf' => [
+     *             'global' => [
+     *                 'fun_set' => [
+     *                     'cycle_ks_type' => null, // mixed
+     *                     'dept_type_leave_dept' => null, // mixed
+     *                     'cycle_require_set' => null, // mixed
+     *                 ],
+     *             ],
+     *             'in_dept_limit_set' => [
+     *                 'in_dept_limit_set' => null, // mixed
+     *             ],
+     *             'out_dept_limit_set' => [
+     *                 'out_dept_limit_set' => null, // mixed
+     *             ],
+     *             'topic_config' => [
+     *                 'topic_switch' => [
+     *                     'open_dimension' => null, // mixed
+     *                 ],
+     *             ],
+     *         ],
+     *         'base_menu_id' => null, // mixed
+     *         'new_menu_name' => null, // mixed
+     *         'menu_id' => null, // mixed
+     *         'reliance_menu_id' => null, // mixed
+     *         'system_id' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 调用方读取字段（cycle-center/app/Traits/CyclePlanTypeTrait.php::relianceMenuIdGetType; cycle-center/app/Traits/CyclePlanTypeTrait.php::relianceMenuIdGetKsKey; cycle-center/app/Traits/CyclePlanTypeTrait.php::relianceMenuIdGetCkType 等共37处）；服务端实现: org-center/app/JsonRpc/SystemMenuService.php; org-center/app/Service/Implement/SystemMenuServiceImpl.php
      */
     public function getSystemMenuData(array $select,array $where=[],string $where_row=''):array;
 
@@ -130,6 +179,78 @@ interface SystemMenuServiceInterface
      * @param string $menu_id
      * @param array $field
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'org_id' => 0, // int
+     *     'menu_id' => '', // string
+     *     'field' => ['menu_conf'], // array<string>（共1个元素示例；另有调用传入嵌套数组）
+     * ]
+     * 调用点: cycle-center/app/Traits/CyclePlanTypeTrait.php:21; cycle-center/app/Traits/CyclePlanTypeTrait.php:36; admission-center/app/JsonRpc/AdmissionManageService.php:1105（经 App\Integration\SystemMenuRpcClient::getSystemMenuConf） 等共347处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'menu_conf' => [
+     *         'global' => [
+     *             'fun_set' => [
+     *                 'ks_mode' => null, // mixed
+     *                 'cycle_ck_data_mode' => null, // mixed
+     *                 'filling_form_template_id' => [], // array
+     *                 'is_open_flow' => null, // mixed
+     *                 'cycle_data_mode' => null, // mixed
+     *                 'is_user_base_check' => null, // mixed
+     *                 'rel_user_field' => null, // mixed
+     *                 'user_field' => null, // mixed
+     *                 'user_field_type' => null, // mixed
+     *                 'activity_menu_set' => null, // mixed
+     *                 'handler_key' => null, // mixed
+     *                 'form_is_open_flow' => null, // mixed
+     *                 'role_id' => null, // mixed
+     *                 'is_open_cycle_ck' => null, // mixed
+     *                 'cycle_ks_type' => null, // mixed
+     *             ],
+     *         ],
+     *         'cycle_leave_dept_set' => [
+     *             'cycle_leave_dept_set' => [
+     *                 'use_ks' => null, // mixed
+     *             ],
+     *         ],
+     *         'out_dept_limit_set' => [
+     *             'out_dept_limit_set' => null, // mixed
+     *         ],
+     *         'tpl_require_content' => [
+     *             'table' => null, // mixed
+     *         ],
+     *         'career_overview' => [
+     *             'table' => null, // mixed
+     *         ],
+     *         'ks_list_user_detail_field' => [
+     *             'table' => null, // mixed
+     *         ],
+     *         'tpl_require' => [
+     *             'table' => null, // mixed
+     *         ],
+     *         'tpl_input' => [
+     *             'table' => null, // mixed
+     *         ],
+     *         'indicator' => [
+     *             'list' => null, // mixed
+     *         ],
+     *     ],
+     *     'reliance_menu_id' => null, // mixed
+     *     'base_menu_id' => null, // mixed
+     *     'global' => [
+     *         'fun_set' => [
+     *             'user_year_field' => [], // array
+     *             'cycle_data_mode' => null, // mixed
+     *         ],
+     *     ],
+     *     'data_sharing' => null, // mixed
+     *     'system_id' => null, // mixed
+     *     'dormRecord' => null, // mixed
+     * ];
+     * 响应依据: 服务端实现: org-center/app/JsonRpc/SystemMenuService.php; org-center/app/Service/Implement/SystemMenuServiceImpl.php；调用方读取字段: cycle-center/app/Traits/LeaveDeptItemTrait.php::getUserInfoNew; cycle-center/app/Traits/LeaveDeptItemTrait.php::getUserCycleSituation
      */
     public function getSystemMenuConf(int $org_id,string $menu_id,array $field=[]):array;
 
@@ -137,6 +258,14 @@ interface SystemMenuServiceInterface
      * 获取跳转按钮父级菜单ID
      * @param string $menu_id
      * @return string
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $menu_id = ''; // string
+     * 调用点: admission-center/app/Service/Implement/EnrollPersonInfoServiceImpl.php:56（经 App\Integration\SystemMenuRpcClient::getJumpBtnIdParentMenuId）; attendance-center/app/Amqp/Consumer/AttendanceRuleDataConsumer.php:194（经 App\Integration\SystemMenuRpcClient::getJumpBtnIdParentMenuId）; attendance-center/app/Service/Implement/AttendanceRecordServiceImpl.php:308（经 App\Integration\SystemMenuRpcClient::getJumpBtnIdParentMenuId） 等共55处调用
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = 'string'; // string
+     * 响应依据: 实现方法返回类型声明（org-center/app/JsonRpc/SystemMenuService.php; org-center/app/Service/Implement/SystemMenuServiceImpl.php）
      */
     public function getJumpBtnIdParentMenuId(string $menu_id):string;
 

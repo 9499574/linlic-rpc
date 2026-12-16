@@ -44,6 +44,24 @@ interface CyclePlanServiceInterface
      * @param string $system_id
      * @param string $menu_id
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'org_id' => 0, // int
+     *     'system_id' => '', // string
+     *     'menu_id' => '', // string
+     * ]
+     * 调用点: field-conf-center/app/Service/Implement/CyclePlanConfServiceImpl.php:40（经 App\Integration\CyclePlanRpcClient::getPlanNameOptions）; field-conf-center/app/Service/Implement/CyclePlanConfServiceImpl.php:92（经 App\Integration\CyclePlanRpcClient::getPlanNameOptions）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'label' => null, // mixed
+     *         'value' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 服务端实现: cycle-center/app/JsonRpc/CyclePlanService.php; cycle-center/app/Service/Implement/CyclePlanRecordServiceImpl.php; cycle-center/app/Service/Implement/CyclePlanServiceImpl.php
      */
     public function getPlanNameOptions(int $org_id,string$system_id,string $menu_id):array;
 
@@ -53,6 +71,24 @@ interface CyclePlanServiceInterface
      * @param string $system_id
      * @param string $menu_id
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'org_id' => 0, // int
+     *     'system_id' => '', // string
+     *     'menu_id' => '', // string
+     * ]
+     * 调用点: field-conf-center/app/Service/Implement/CyclePlanConfServiceImpl.php:50（经 App\Integration\CyclePlanRpcClient::getUserList）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'label' => null, // mixed
+     *         'value' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 服务端实现: cycle-center/app/JsonRpc/CyclePlanService.php; cycle-center/app/Service/Implement/CyclePlanRecordServiceImpl.php; cycle-center/app/Service/Implement/CyclePlanServiceImpl.php
      */
     public function getUserList(int $org_id, string $system_id, string $menu_id):array;
 
@@ -110,6 +146,21 @@ interface CyclePlanServiceInterface
      * 销假排班
      * @param array $params
      * * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'uid' => 'string', // string
+     *     'menu_id' => 'string', // string
+     *     'data' => [
+     *         'start_at' => '2026-01-01 00:00:00', // string
+     *         'end_at' => '2026-01-01 00:00:00', // string
+     *     ],
+     * ];
+     * 调用点: attendance-center/app/JsonRpc/LeaveService.php:952（经 App\Integration\CycleViewJsonRpcClient::revokeLeavePassNotice）; attendance-center/app/JsonRpc/LeaveService.php:991（经 App\Integration\CycleViewJsonRpcClient::revokeLeavePassNotice）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [200]; // array<int>
+     * 响应依据: 服务端实现: cycle-center/app/JsonRpc/CyclePlanService.php; cycle-center/app/Service/Implement/CyclePlanUserDetailServiceImpl.php
      * * */
     public function userMakeUp(array $params): array;
 

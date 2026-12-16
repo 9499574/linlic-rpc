@@ -36,6 +36,20 @@ interface RoleMenuServiceInterface
      * @param string $channelId
      * @param int $systemId
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * // 按接口形参名组装
+     * [
+     *     'orgId' => 0, // int
+     *     'uid' => 0, // int
+     *     'channelId' => '', // string
+     *     'systemId' => 0, // int
+     * ]
+     * 调用点: message-center/app/Service/Implement/TodoServiceImpl.php:76（经 App\Integration\RoleMenuJsonRpcClient::getUserMenuList）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = ['0']; // array<string>
+     * 响应依据: 服务端实现: user-center/app/JsonRpc/RoleMenuService.php
      */
     public function getUserMenuList(int $orgId,int $uid,string $channelId,int $systemId=0):array;
 }

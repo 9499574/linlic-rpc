@@ -34,6 +34,19 @@ interface LeaveServiceInterface
      * 请假管理-请假列表-菜单设置的接口
      * @param array $params
      * @return array
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => null, // mixed
+     * ];
+     * 调用点: field-conf-center/app/Service/Implement/AttendanceLeaveConfServiceImpl.php:34（经 App\Integration\LeaveRpcClient::getConf）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     'set_leave' => [], // array
+     *     'set_revoke_leave' => [], // array
+     * ];
+     * 响应依据: 服务端实现: attendance-center/app/JsonRpc/LeaveService.php; attendance-center/app/Service/Implement/LeaveTypeServiceImpl.php
      */
     public function getConfigs(array $params):array;
 
@@ -97,6 +110,26 @@ interface LeaveServiceInterface
     /**
      * 获取用户的请假天数，列表
      * @param array $params //org_id start_at end_at system_id uid
+     *
+     * 实际请求参数示例（检索自实际 RPC 调用点）:
+     * $params = [
+     *     'org_id' => '', // string
+     *     'system_id' => '', // string
+     *     'start_at' => '', // string
+     *     'end_at' => '', // string
+     *     'uid' => 'string', // string
+     * ];
+     * 调用点: form-center/app/Service/Implement/Customize/ScsrmCustomServiceImpl.php:239（经 App\Integration\LeaveServiceRpcClient::getUserLeaveDays）
+     *
+     * 实际返回数据示例（检索自服务端实现/调用方读取字段）:
+     * $result = [
+     *     [
+     *         'uid' => null, // mixed
+     *         'start_at' => null, // mixed
+     *         'end_at' => null, // mixed
+     *     ],
+     * ];
+     * 响应依据: 调用方读取字段（form-center/app/Service/Implement/Customize/ScsrmCustomServiceImpl.php::getStuHosSubsidyList）；服务端实现: attendance-center/app/JsonRpc/LeaveService.php; attendance-center/app/Service/Implement/LeaveRecordServiceImpl.php
      * */
     public function getUserLeaveDays(array $params): array;
 
