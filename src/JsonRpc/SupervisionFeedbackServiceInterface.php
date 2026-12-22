@@ -72,6 +72,13 @@ interface SupervisionFeedbackServiceInterface
 
 
     /**
+     * 根据教学活动id获取督导任务参数
+     * @param array $params ['org_id'=>'机构ID','menu_id'=>'菜单ID','activity_id'=>'教学活动ID']
+     * @return array
+     */
+    public function getTaskParamsByActivityId(array $params):array;
+
+    /**
      * 教学活动-督导-回调
      * @param array $params
      * @return bool
