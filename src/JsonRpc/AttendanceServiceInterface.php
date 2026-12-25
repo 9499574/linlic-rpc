@@ -169,4 +169,11 @@ interface AttendanceServiceInterface
      * @return bool
      */
     public function restoreSignFlowCallBack(array $params): bool;
+
+    /**
+     * 日常考勤流程回调
+     * @param array $params business_id、status
+     * @return bool
+     */
+    public function dailyAttendanceFlowCallBack(array $params): bool;
 }
