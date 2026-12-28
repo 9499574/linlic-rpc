@@ -82,4 +82,11 @@ interface HospitalDepartmentServiceInterface
      * 科室总览列表字段
      * */
     public function getDashboardFields($params):array;
+
+    /**
+     * 科室总览搜索选项
+     * @param $params
+     * @return array
+     */
+    public function getSearchOptions($params):array;
 }
