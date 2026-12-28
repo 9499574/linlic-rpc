@@ -176,4 +176,10 @@ interface AttendanceServiceInterface
      * @return bool
      */
     public function dailyAttendanceFlowCallBack(array $params): bool;
+    /**
+     * 日常考勤流程参数接口
+     * @param array $params
+     * @return array
+     */
+    public function dailyAttendanceFlowParams(array $params): array;
 }
