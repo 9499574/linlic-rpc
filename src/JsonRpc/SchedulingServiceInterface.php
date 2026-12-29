@@ -72,4 +72,13 @@ interface SchedulingServiceInterface
      * @return array
      */
     public function getNoSchedulingUserIdsByDay(string $day, array $params): array;
+
+    /**
+     * 获取指定用户日期范围数据
+     * @param string $uid
+     * @param string $startDate
+     * @param string $endDate
+     * @return array
+     */
+    public function getUserDateRangeData(string $uid,string $startDate, string $endDate): array;
 }
