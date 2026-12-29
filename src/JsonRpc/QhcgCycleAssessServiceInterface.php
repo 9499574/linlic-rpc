@@ -39,4 +39,12 @@ interface QhcgCycleAssessServiceInterface
      * @return array
      */
     public function orgSet(array $params):array;
+
+    /**
+     * 流程回调
+     *
+     * @param array $params ['business_id' => 打分记录 qcas_id, 'status' => 审核状态]
+     * @return bool
+     */
+    public function flowCallBack(array $params): bool;
 }
