@@ -536,4 +536,11 @@ interface TeachingActivityServiceInterface
      * @return array
      */
     public function getTeachingActivityUserTypeUserIds(string $activityId,array $userType): array;
+
+    /**
+     * 科室次数功能字段
+     * @param array $params
+     * @return array
+     */
+    public function getKsNumberFields(array $params): array;
 }
